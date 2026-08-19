@@ -143,7 +143,7 @@ export function HeroSection() {
                 Explore My Apps
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button size="lg" variant="outline" className="rounded-full w-full sm:w-auto hover:bg-foreground hover:text-background transition-colors group" onClick={() => window.open('https://youtube.com', '_blank')}>
+              <Button size="lg" variant="outline" className="rounded-full w-full sm:w-auto hover:bg-foreground hover:text-background transition-colors group" onClick={() => window.open('https://www.youtube.com/@me.parsuramnaik', '_blank')}>
                 <FaYoutube className="mr-2 h-5 w-5 text-red-500 group-hover:text-background transition-colors" />
                 Visit YouTube
               </Button>
@@ -166,12 +166,12 @@ export function HeroSection() {
 
             {/* Social Links */}
             <motion.div variants={itemVariants} className="flex items-center gap-3 md:gap-4">
-              <SocialIcon title="YouTube" href="https://youtube.com" icon={<FaYoutube className="h-5 w-5 hover:text-red-500 transition-colors" />} />
-              <SocialIcon title="Instagram" href="https://instagram.com" icon={<FaInstagram className="h-5 w-5 hover:text-pink-500 transition-colors" />} />
-              <SocialIcon title="Facebook" href="https://facebook.com" icon={<FaFacebookF className="h-5 w-5 hover:text-blue-500 transition-colors" />} />
-              <SocialIcon title="GitHub" href="https://github.com" icon={<FaGithub className="h-5 w-5 hover:text-foreground transition-colors" />} />
+              <SocialIcon title="YouTube" href="https://www.youtube.com/@me.parsuramnaik" icon={<FaYoutube className="h-5 w-5 hover:text-red-500 transition-colors" />} />
+              <SocialIcon title="Instagram" href="https://www.instagram.com/instantaiupdate/" icon={<FaInstagram className="h-5 w-5 hover:text-pink-500 transition-colors" />} />
+              <SocialIcon title="Facebook" href="https://www.facebook.com/profile.php?id=61575542696446" icon={<FaFacebookF className="h-5 w-5 hover:text-blue-500 transition-colors" />} />
+              <SocialIcon title="GitHub" href="https://github.com/Parsuram1997/Parsuram-Naik" icon={<FaGithub className="h-5 w-5 hover:text-foreground transition-colors" />} />
               <SocialIcon title="LinkedIn" href="https://linkedin.com" icon={<FaLinkedinIn className="h-5 w-5 hover:text-blue-400 transition-colors" />} />
-              <SocialIcon title="Email" href="mailto:contact@parsuramnaik.com" icon={<Mail className="h-5 w-5 hover:text-primary-green transition-colors" />} />
+              <SocialIcon title="Email" href="mailto:business@parsuramnaik.in" icon={<Mail className="h-5 w-5 hover:text-primary-green transition-colors" />} />
             </motion.div>
           </motion.div>
 

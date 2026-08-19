@@ -7,6 +7,7 @@ import { ChevronLeft, Calendar, Clock } from "lucide-react";
 import fs from "fs";
 import path from "path";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 type BlogParams = {
   params: Promise<{
@@ -58,14 +59,14 @@ export default async function BlogPostPage({ params }: BlogParams) {
           
           <div className="mb-14 border-b border-white/5 pb-10 relative z-10">
             <div className="flex items-center gap-4 text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">
-              <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-primary-blue" /> {article.readingTime}</span>
-              <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4 text-primary-green" /> {article.publishedDate}</span>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white ml-2">{article.category}</span>
+              <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-primary-blue" /> {article!.readingTime}</span>
+              <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4 text-primary-green" /> {article!.publishedDate}</span>
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white ml-2">{article!.category}</span>
             </div>
             
             <h1 className="text-4xl md:text-6xl font-heading font-extrabold tracking-tight mb-8">
               <span className="bg-clip-text text-transparent bg-gradient-to-br from-white via-white/90 to-white/30 leading-tight">
-                {article.title}
+                {article!.title}
               </span>
             </h1>
 
@@ -76,14 +77,16 @@ export default async function BlogPostPage({ params }: BlogParams) {
                 </div>
               </div>
               <div>
-                <p className="font-semibold text-white">{article.author}</p>
+                <p className="font-semibold text-white">{article!.author}</p>
                 <p className="text-sm text-muted-foreground">Software Engineer</p>
               </div>
             </div>
           </div>
           
-          <div className="relative z-10 w-full prose prose-invert prose-lg max-w-none prose-headings:font-heading prose-headings:text-white prose-a:text-primary-blue hover:prose-a:text-primary-green prose-a:transition-colors prose-strong:text-white prose-code:text-primary-green prose-code:bg-white/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-pre:bg-black/50 prose-pre:border prose-pre:border-white/10">
-            <ReactMarkdown>
+          <div className="relative z-10 w-full prose prose-invert prose-lg max-w-none prose-headings:font-heading prose-headings:text-white prose-a:text-primary-blue hover:prose-a:text-primary-green prose-a:transition-colors prose-strong:text-white prose-code:text-primary-green prose-code:bg-white/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-pre:bg-black/50 prose-pre:border prose-pre:border-white/10 prose-code:before:content-none prose-code:after:content-none">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+            >
               {content}
             </ReactMarkdown>
           </div>

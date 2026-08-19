@@ -51,19 +51,19 @@ export function MobileMenu({ isOpen, onClose, navLinks }: MobileMenuProps) {
       {/* Drawer */}
       <motion.div
         initial={{ x: "100%" }}
-        animate={{ x: isOpen ? 0 : "100%" }}
+        animate={{ x: isOpen ? "0%" : "100%" }}
         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="fixed top-0 right-0 z-50 w-[80vw] sm:w-[350px] h-full h-[100dvh] bg-background border-l border-white/10 shadow-elevation overflow-y-auto lg:hidden"
+        className="fixed top-0 right-0 z-50 w-[78vw] sm:w-[320px] h-full h-[100dvh] bg-background border-l border-white/10 shadow-elevation overflow-y-auto lg:hidden"
       >
-        <div className="p-6 flex flex-col h-full">
+        <div className="py-8 pl-8 pr-12 flex flex-col h-full">
           {/* Header */}
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between mb-8 mr-2">
             <span className="font-heading font-bold text-xl tracking-tight">
               PARSURAM <span className="text-primary-blue">NAIK</span>
             </span>
             <button
               onClick={onClose}
-              className="p-2 rounded-full glass hover:bg-white/10 transition-colors"
+              className="p-2 rounded-full glass hover:bg-white/10 transition-colors shrink-0 mr-1"
             >
               <X className="h-5 w-5" />
             </button>
@@ -93,15 +93,17 @@ export function MobileMenu({ isOpen, onClose, navLinks }: MobileMenuProps) {
           </div>
 
           <div className="mt-auto pt-8 border-t border-white/10">
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center justify-between mb-8 mr-2">
               <span className="text-sm font-medium text-muted-foreground">Theme</span>
-              <ThemeToggle />
+              <div className="mr-1">
+                <ThemeToggle />
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-3 mb-8">
-              <SocialIcon href="https://youtube.com" icon={<FaYoutube className="h-4 w-4" />} className="w-10 h-10 rounded-xl" />
-              <SocialIcon href="https://instagram.com" icon={<FaInstagram className="h-4 w-4" />} className="w-10 h-10 rounded-xl" />
-              <SocialIcon href="https://github.com" icon={<FaGithub className="h-4 w-4" />} className="w-10 h-10 rounded-xl" />
+              <SocialIcon href="https://www.youtube.com/@me.parsuramnaik" icon={<FaYoutube className="h-4 w-4" />} className="w-10 h-10 rounded-xl" />
+              <SocialIcon href="https://www.instagram.com/instantaiupdate/" icon={<FaInstagram className="h-4 w-4" />} className="w-10 h-10 rounded-xl" />
+              <SocialIcon href="https://github.com/Parsuram1997/Parsuram-Naik" icon={<FaGithub className="h-4 w-4" />} className="w-10 h-10 rounded-xl" />
               <SocialIcon href="https://linkedin.com" icon={<FaLinkedinIn className="h-4 w-4" />} className="w-10 h-10 rounded-xl" />
             </div>
 

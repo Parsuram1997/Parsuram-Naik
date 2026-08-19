@@ -46,7 +46,7 @@ export const faqData: FAQItem[] = [
   {
     id: "f4",
     question: "How do I contact you?",
-    answer: "You can use the Contact Form in the 'Contact' section of this website, or reach out to me directly via email at hello@parsuram.com.",
+    answer: "You can use the Contact Form in the 'Contact' section of this website, or reach out to me directly via email at business@parsuramnaik.in.",
     category: "General",
     searchKeywords: ["contact", "email", "reach out", "message"]
   },

@@ -23,7 +23,7 @@ export interface QuickAction {
 }
 
 export const contactInfo: ContactInfo = {
-  email: "hello@parsuram.com",
+  email: "business@parsuramnaik.in",
   phone: "+91 98765 43210",
   location: "Bhubaneswar, Odisha, India",
   workingHours: "10:00 AM - 06:00 PM (IST)",
@@ -32,14 +32,14 @@ export const contactInfo: ContactInfo = {
 };
 
 export const socialLinks: SocialLink[] = [
-  { id: "s1", name: "YouTube", url: "https://youtube.com/@parsuram", icon: "youtube" },
+  { id: "s1", name: "YouTube", url: "https://www.youtube.com/@me.parsuramnaik", icon: "youtube" },
   { id: "s2", name: "LinkedIn", url: "https://linkedin.com/in/parsuram", icon: "linkedin" },
-  { id: "s3", name: "GitHub", url: "https://github.com/parsuram", icon: "github" },
-  { id: "s4", name: "Instagram", url: "https://instagram.com/parsuram", icon: "instagram" },
-  { id: "s5", name: "Facebook", url: "https://facebook.com/parsuram", icon: "facebook" },
+  { id: "s3", name: "GitHub", url: "https://github.com/Parsuram1997/Parsuram-Naik", icon: "github" },
+  { id: "s4", name: "Instagram", url: "https://www.instagram.com/instantaiupdate/", icon: "instagram" },
+  { id: "s5", name: "Facebook", url: "https://www.facebook.com/profile.php?id=61575542696446", icon: "facebook" },
   { id: "s6", name: "X", url: "https://twitter.com/parsuram", icon: "twitter" },
   { id: "s7", name: "Telegram", url: "https://t.me/parsuram", icon: "telegram" },
-  { id: "s8", name: "Email", url: "mailto:hello@parsuram.com", icon: "mail" },
+  { id: "s8", name: "Email", url: "mailto:business@parsuramnaik.in", icon: "mail" },
 ];
 
 export const quickActions: QuickAction[] = [

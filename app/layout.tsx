@@ -91,8 +91,8 @@ const jsonLd = {
   },
   sameAs: [
     "https://twitter.com/ParsuramNaik",
-    "https://github.com/ParsuramNaik",
-    "https://www.youtube.com/@ParsuramNaik"
+    "https://github.com/Parsuram1997/Parsuram-Naik",
+    "https://www.youtube.com/@me.parsuramnaik"
   ]
 };
 

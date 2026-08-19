@@ -28,13 +28,13 @@ export function YouTubeCTA() {
           
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
             <Button size="lg" className="rounded-full bg-red-600 hover:bg-red-700 text-white border-0 group/btn w-full sm:w-auto" asChild>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2">
+              <a href="https://www.youtube.com/@me.parsuramnaik" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2">
                 <FiYoutube className="w-5 h-5 shrink-0 group-hover/btn:scale-110 transition-transform" />
                 <span>Subscribe Now</span>
               </a>
             </Button>
             <Button size="lg" variant="outline" className="rounded-full group/btn2 w-full sm:w-auto" asChild>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2">
+              <a href="https://www.youtube.com/@me.parsuramnaik" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2">
                 <PlayCircle className="w-5 h-5 shrink-0" />
                 <span>Watch Latest Video</span>
               </a>

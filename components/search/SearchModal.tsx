@@ -122,14 +122,14 @@ export function SearchModal() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 sm:pt-32">
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-32 overflow-hidden w-full left-0 right-0">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-background/80 backdrop-blur-md"
+            className="fixed inset-0 bg-background/80 backdrop-blur-md"
             onClick={closeSearch}
           />
 
@@ -139,29 +139,31 @@ export function SearchModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative w-full max-w-2xl bg-background border border-white/10 rounded-2xl shadow-2xl overflow-hidden glass flex flex-col max-h-[70vh]"
+            className="relative w-[calc(100%-32px)] max-w-2xl bg-background border border-white/10 rounded-2xl shadow-2xl overflow-hidden glass flex flex-col max-h-[70vh]"
           >
             <SearchInput query={query} setQuery={setQuery} />
 
             {/* Category Filters */}
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5 overflow-x-auto scrollbar-none shrink-0">
-              {categories.map(cat => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-                    activeCategory === cat
-                      ? "bg-white text-black"
-                      : "bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  {cat === "All" ? "All Results" : cat}
-                </button>
-              ))}
+            <div className="w-full overflow-hidden shrink-0">
+              <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5 overflow-x-auto scrollbar-none snap-x">
+                {categories.map(cat => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors snap-start ${
+                      activeCategory === cat
+                        ? "bg-white text-black"
+                        : "bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    {cat === "All" ? "All Results" : cat}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {!query ? (
-              <div className="p-6 overflow-y-auto">
+              <div className="p-6 overflow-y-auto w-full overflow-x-hidden">
                 {recentSearches.length > 0 && (
                   <div className="mb-8">
                     <h4 className="flex items-center text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">

@@ -16,7 +16,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial; ind
   };
 
   return (
-    <div className="w-[320px] sm:w-[380px] shrink-0 h-full select-none">
+    <div className="w-[280px] sm:w-[380px] shrink-0 h-full select-none">
       <GlassCard className="p-6 h-full flex flex-col border-white/10 dark:border-white/10 border-slate-200 hover:border-primary-blue/40 transition-all duration-300 group hover:-translate-y-1.5 shadow-md hover:shadow-xl">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div className="flex items-center gap-3">

@@ -50,8 +50,8 @@ export function Footer() {
 
               {/* Contact Info */}
               <div className="flex flex-col gap-3 mt-auto">
-                <a href="mailto:contact@parsuramnaik.com" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-white transition-colors">
-                  <Mail className="w-4 h-4 text-primary-green" /> contact@parsuramnaik.com
+                <a href="mailto:business@parsuramnaik.in" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-white transition-colors">
+                  <Mail className="w-4 h-4 text-primary-green" /> business@parsuramnaik.in
                 </a>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <MapPin className="w-4 h-4 text-primary-blue" /> Remote / Global
@@ -115,13 +115,13 @@ export function Footer() {
 
           {/* Social Links Row */}
           <div className="flex flex-wrap items-center justify-center gap-4 py-8 border-t border-white/5">
-            <SocialIcon title="YouTube" href="https://youtube.com" icon={<FaYoutube className="h-5 w-5 hover:text-red-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-red-500/50 hover:bg-red-500/10" />
-            <SocialIcon title="Instagram" href="https://instagram.com" icon={<FaInstagram className="h-5 w-5 hover:text-pink-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-pink-500/50 hover:bg-pink-500/10" />
-            <SocialIcon title="Facebook" href="https://facebook.com" icon={<FaFacebookF className="h-5 w-5 hover:text-blue-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/10" />
-            <SocialIcon title="GitHub" href="https://github.com" icon={<FaGithub className="h-5 w-5 hover:text-white transition-colors" />} className="bg-white/5 border border-white/10 hover:border-white/50 hover:bg-white/10" />
+            <SocialIcon title="YouTube" href="https://www.youtube.com/@me.parsuramnaik" icon={<FaYoutube className="h-5 w-5 hover:text-red-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-red-500/50 hover:bg-red-500/10" />
+            <SocialIcon title="Instagram" href="https://www.instagram.com/instantaiupdate/" icon={<FaInstagram className="h-5 w-5 hover:text-pink-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-pink-500/50 hover:bg-pink-500/10" />
+            <SocialIcon title="Facebook" href="https://www.facebook.com/profile.php?id=61575542696446" icon={<FaFacebookF className="h-5 w-5 hover:text-blue-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/10" />
+            <SocialIcon title="GitHub" href="https://github.com/Parsuram1997/Parsuram-Naik" icon={<FaGithub className="h-5 w-5 hover:text-white transition-colors" />} className="bg-white/5 border border-white/10 hover:border-white/50 hover:bg-white/10" />
             <SocialIcon title="LinkedIn" href="https://linkedin.com" icon={<FaLinkedinIn className="h-5 w-5 hover:text-blue-400 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-blue-400/50 hover:bg-blue-400/10" />
             <SocialIcon title="X (Twitter)" href="https://twitter.com" icon={<FaXTwitter className="h-5 w-5 hover:text-white transition-colors" />} className="bg-white/5 border border-white/10 hover:border-white/50 hover:bg-white/10" />
-            <SocialIcon title="Email" href="mailto:contact@parsuramnaik.com" icon={<Mail className="h-5 w-5 hover:text-primary-green transition-colors" />} className="bg-white/5 border border-white/10 hover:border-primary-green/50 hover:bg-primary-green/10" />
+            <SocialIcon title="Email" href="mailto:business@parsuramnaik.in" icon={<Mail className="h-5 w-5 hover:text-primary-green transition-colors" />} className="bg-white/5 border border-white/10 hover:border-primary-green/50 hover:bg-primary-green/10" />
           </div>
 
           {/* Bottom Bar */}

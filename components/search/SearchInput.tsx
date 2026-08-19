@@ -16,8 +16,8 @@ export function SearchInput({ query, setQuery }: SearchInputProps) {
         autoFocus
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search apps, websites, courses, blogs..."
-        className="w-full bg-transparent border-none outline-none text-white placeholder:text-muted-foreground/70 text-lg"
+        placeholder="Search..."
+        className="w-full bg-transparent border-none outline-none text-white placeholder:text-muted-foreground/70 text-base sm:text-lg"
       />
       {query && (
         <button 

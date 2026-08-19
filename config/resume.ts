@@ -58,8 +58,8 @@ export const resumeConfig: ResumeConfig = {
     location: "Bhubaneswar, Odisha, India",
     availability: "Available for Freelance & Full-Time Roles",
     bio: "Passionate mobile & web software engineer crafting production-grade Android apps, AI-powered tools, and scalable web architectures used by 100,000+ users worldwide.",
-    email: "hello@parsuram.com",
-    github: "https://github.com",
+    email: "business@parsuramnaik.in",
+    github: "https://github.com/Parsuram1997/Parsuram-Naik",
     linkedin: "https://linkedin.com"
   },
 

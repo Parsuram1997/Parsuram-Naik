@@ -107,17 +107,17 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 py-4 h-[76px] transition-colors duration-150 ease-out overflow-hidden",
+          "fixed top-0 left-0 right-0 z-40 py-4 h-[76px] transition-colors duration-150 ease-out px-6 sm:px-8 md:px-12",
           isScrolled 
             ? "glass shadow-soft border-b dark:border-white/10 border-slate-200 bg-background/80 backdrop-blur-xl" 
             : "bg-transparent border-transparent shadow-none"
         )}
       >
-        <Container>
-          <div className="flex items-center justify-between w-full gap-2 overflow-hidden">
+        <div className="mx-auto w-full max-w-7xl px-2 sm:px-4">
+          <div className="flex items-center justify-between w-full gap-4">
             
             {/* LEFT: Logo */}
-            <Link href="/" onClick={scrollToHome} className="group flex items-center h-full min-w-0 shrink">
+            <Link href="/" onClick={scrollToHome} className="group flex items-center h-full min-w-0 shrink overflow-hidden max-w-[55%] sm:max-w-none">
               <motion.div 
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -156,10 +156,9 @@ export function Navbar() {
             </div>
 
             {/* Mobile Menu Toggle */}
-            <div className="flex lg:hidden items-center gap-2 shrink-0">
-              <SearchButton />
+            <div className="flex lg:hidden items-center gap-2 shrink-0 pr-4">
               <button
-                className="p-2 glass rounded-xl text-foreground hover:bg-white/10 transition-colors"
+                className="p-2 glass rounded-xl text-foreground hover:bg-white/10 transition-colors shrink-0"
                 onClick={() => setIsMobileMenuOpen(true)}
               >
                 <Menu className="h-5 w-5" />
@@ -167,7 +166,7 @@ export function Navbar() {
             </div>
 
           </div>
-        </Container>
+        </div>
       </header>
 
       {/* Mobile Menu Drawer */}

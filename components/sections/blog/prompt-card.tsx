@@ -6,6 +6,21 @@ import { Prompt } from "@/config/blog";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Copy, CheckCircle2, Terminal } from "lucide-react";
 
+// Converts `backtick` words into styled <code> elements
+function renderWithCode(text: string) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code key={i} className="px-1 py-0.5 rounded bg-primary-green/15 text-primary-green text-[11px] font-mono">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
+
 export function PromptCard({ prompt, index }: { prompt: Prompt; index: number }) {
   const [copied, setCopied] = useState(false);
 
@@ -37,7 +52,7 @@ export function PromptCard({ prompt, index }: { prompt: Prompt; index: number })
 
         <div className="relative mt-auto">
           <div className="p-4 rounded-lg bg-black/40 border border-white/5 text-xs text-muted-foreground font-mono line-clamp-3 relative pr-12">
-            {prompt.promptText}
+            {renderWithCode(prompt.promptText)}
             
             <button 
               onClick={handleCopy}

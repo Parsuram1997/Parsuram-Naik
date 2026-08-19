@@ -47,7 +47,7 @@ export const channelData: ChannelData = {
   description: "I create educational content covering Android development, AI tools, web development, and practical technology tutorials.",
   bannerUrl: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1200&auto=format&fit=crop",
   avatarUrl: "/parsuram.png",
-  youtubeUrl: "https://youtube.com",
+  youtubeUrl: "https://www.youtube.com/@me.parsuramnaik",
   stats: {
     subscribers: "10K+",
     videos: "150+",
@@ -64,7 +64,7 @@ export const videosData: VideoData[] = [
     thumbnailUrl: "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?q=80&w=800&auto=format&fit=crop",
     duration: "45:20",
     publishedAt: "2 weeks ago",
-    youtubeUrl: "https://youtube.com",
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik",
     featured: true
   },
   {
@@ -74,7 +74,7 @@ export const videosData: VideoData[] = [
     thumbnailUrl: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop",
     duration: "18:45",
     publishedAt: "1 month ago",
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   },
   {
     id: "v3",
@@ -83,7 +83,7 @@ export const videosData: VideoData[] = [
     thumbnailUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=800&auto=format&fit=crop",
     duration: "24:10",
     publishedAt: "2 months ago",
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   },
   {
     id: "v4",
@@ -92,7 +92,7 @@ export const videosData: VideoData[] = [
     thumbnailUrl: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=800&auto=format&fit=crop",
     duration: "32:15",
     publishedAt: "3 months ago",
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   }
 ];
 
@@ -103,7 +103,7 @@ export const playlistsData: PlaylistData[] = [
     description: "Complete roadmap to becoming an Android engineer.",
     thumbnailUrl: "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?q=80&w=600&auto=format&fit=crop",
     videoCount: 24,
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   },
   {
     id: "p2",
@@ -111,7 +111,7 @@ export const playlistsData: PlaylistData[] = [
     description: "Learn to build with LLMs, Gemini, and ChatGPT.",
     thumbnailUrl: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=600&auto=format&fit=crop",
     videoCount: 12,
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   },
   {
     id: "p3",
@@ -119,7 +119,7 @@ export const playlistsData: PlaylistData[] = [
     description: "Next.js, React, Tailwind CSS, and full-stack projects.",
     thumbnailUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop",
     videoCount: 30,
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   },
   {
     id: "p4",
@@ -127,7 +127,7 @@ export const playlistsData: PlaylistData[] = [
     description: "Deep dive into modern Kotlin programming and syntax.",
     thumbnailUrl: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&auto=format&fit=crop",
     videoCount: 18,
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   },
   {
     id: "p5",
@@ -135,7 +135,7 @@ export const playlistsData: PlaylistData[] = [
     description: "Hardware, networks, operating systems & core logic.",
     thumbnailUrl: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=600&auto=format&fit=crop",
     videoCount: 15,
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   },
   {
     id: "p6",
@@ -143,7 +143,7 @@ export const playlistsData: PlaylistData[] = [
     description: "Build and launch production-ready web and mobile SaaS.",
     thumbnailUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=600&auto=format&fit=crop",
     videoCount: 20,
-    youtubeUrl: "https://youtube.com"
+    youtubeUrl: "https://www.youtube.com/@me.parsuramnaik"
   }
 ];
 
