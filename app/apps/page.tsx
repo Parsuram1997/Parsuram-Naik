@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 
 export default function AppsHubPage() {
   return (
-    <main className="min-h-screen pt-32 pb-24">
+    <main className="min-h-screen pt-20 sm:pt-24 pb-24 overflow-x-clip">
       <Container className="max-w-[1400px]">
         <div className="flex flex-col items-center text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-muted-foreground mb-6">
             <Smartphone className="w-4 h-4 text-primary-blue" />
             Apps Hub
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6 tracking-tight">
             Our <span className="bg-gradient-to-r from-primary-blue to-primary-green bg-clip-text text-transparent">Applications</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
@@ -35,8 +35,7 @@ export default function AppsHubPage() {
                     <img 
                       src={app.icon} 
                       alt={`${app.name} icon`} 
-                      className="w-full h-full object-cover"
-                    />
+                      className="w-full h-full object-cover" loading="lazy" decoding="async" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h2 className="text-xl font-bold text-white mb-1 truncate">{app.name}</h2>

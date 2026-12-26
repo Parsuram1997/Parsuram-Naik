@@ -57,6 +57,8 @@ export function PhoneMockup({ screenshots }: PhoneMockupProps) {
               src={screenshots[0]}
               alt="App Screenshot"
               onError={() => setImgError(true)}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-top filter-none"
             />
 

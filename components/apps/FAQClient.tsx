@@ -23,7 +23,7 @@ export function FAQClient({ faq }: { faq: AppFAQ[] }) {
           >
             <button
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="w-full flex items-center justify-between p-6 md:p-7 text-left transition-colors"
+              className="w-full flex items-center justify-between p-4 sm:p-6 md:p-7 text-left transition-colors"
             >
               <span className={`font-semibold md:text-lg transition-colors ${isOpen ? "text-primary-blue" : "text-white"}`}>
                 {item.question}

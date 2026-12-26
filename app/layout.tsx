@@ -98,13 +98,8 @@ const jsonLd = {
 
 import Script from "next/script";
 import { Footer } from "@/components/layout/footer/footer";
-import { SearchModal } from "@/components/search/SearchModal";
-import { ConnectModal } from "@/components/connect/ConnectModal";
-
+import { LazyOverlays } from "@/components/layout/lazy-overlays";
 import { ResumeProvider } from "@/components/providers/resume-provider";
-import { ResumeModal } from "@/components/resume/resume-modal";
-import { PdfPreviewModal } from "@/components/resume/pdf-preview-modal";
-import { ShareModal } from "@/components/resume/share-modal";
 
 export default function RootLayout({
   children,
@@ -139,11 +134,7 @@ export default function RootLayout({
                   {children}
                   <Footer />
                   <BackToTop />
-                  <SearchModal />
-                  <ConnectModal />
-                  <ResumeModal />
-                  <PdfPreviewModal />
-                  <ShareModal />
+                  <LazyOverlays />
                 </SmoothScrollProvider>
               </ResumeProvider>
             </SearchProvider>

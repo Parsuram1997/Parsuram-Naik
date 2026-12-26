@@ -35,7 +35,7 @@ export function WebsiteCard({ website, index }: WebsiteCardProps) {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/5 border border-white/10 shrink-0">
-                <img src={website.logo} alt={website.name} className="w-full h-full object-cover" />
+                <img src={website.logo} alt={website.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
               </div>
               <div>
                 <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground">

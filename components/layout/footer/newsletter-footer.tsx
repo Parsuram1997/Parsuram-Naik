@@ -23,11 +23,11 @@ export function NewsletterFooter() {
   };
 
   return (
-    <div className="glass shadow-elevation rounded-2xl p-6 relative overflow-hidden group border border-white/10 hover:border-white/20 transition-colors">
+    <div className="glass shadow-elevation rounded-2xl p-6 relative overflow-hidden group border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-colors">
       {/* Glow effect */}
       <div className="absolute -inset-1 bg-gradient-to-br from-primary-blue/10 to-primary-green/10 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
       
-      <h3 className="text-lg font-bold text-white mb-2 font-heading">Stay Updated</h3>
+      <h3 className="text-lg font-bold text-foreground mb-2 font-heading">Stay Updated</h3>
       <p className="text-sm text-muted-foreground mb-4">Get the latest news on apps, courses, and tutorials.</p>
 
       <form onSubmit={handleSubmit} className="relative flex items-center">
@@ -37,7 +37,7 @@ export function NewsletterFooter() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={status === "loading" || status === "success"}
-          className="w-full bg-black/40 border border-white/10 rounded-full h-11 pl-4 pr-12 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-all disabled:opacity-50"
+          className="w-full bg-white/90 dark:bg-black/40 border border-slate-300 dark:border-white/10 rounded-full h-11 pl-4 pr-12 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-all disabled:opacity-50"
           required
         />
         

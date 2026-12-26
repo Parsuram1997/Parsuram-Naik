@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Copy, Check, Share2, Mail, Send } from "lucide-react";
-import { FaLinkedin, FaWhatsapp, FaTelegram, FaFacebook, FaTwitter } from "react-icons/fa";
+import { FaLinkedin, FaWhatsapp, FaTelegram, FaFacebook, FaTwitter } from "@/components/ui/brand-icons";
 import { useResumeModal } from "@/components/providers/resume-provider";
 import { resumeConfig } from "@/config/resume";
 

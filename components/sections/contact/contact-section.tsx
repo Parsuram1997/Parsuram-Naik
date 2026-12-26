@@ -12,11 +12,11 @@ import { LocationMap } from "./location-map";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="relative py-24 md:py-32 overflow-hidden dark:bg-black/40 bg-slate-100/70 border-y dark:border-white/5 border-slate-200">
+    <section id="contact" className="relative py-10 md:py-16 overflow-hidden dark:bg-black/40 bg-slate-100/70 border-y dark:border-white/5 border-slate-200">
       {/* Background Decor */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 -left-1/4 w-[500px] h-[500px] bg-primary-blue/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] bg-primary-green/5 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 -left-1/4 w-[500px] h-[500px] bg-primary-blue/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] bg-primary-green/5 rounded-full blur-3xl" />
       </div>
       
       <Container className="relative z-10">
@@ -58,12 +58,13 @@ export function ContactSection() {
         </div>
 
         {/* Main Contact Grid */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12 md:mb-16">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="min-w-0"
           >
             <ContactCard />
           </motion.div>
@@ -73,20 +74,21 @@ export function ContactSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="min-w-0"
           >
             <ContactForm />
           </motion.div>
         </div>
 
         {/* Quick Actions */}
-        <div className="mb-24">
+        <div className="mb-12 md:mb-16">
           <h3 className="text-center font-heading text-2xl font-bold mb-10">Quick Actions</h3>
           <QuickActions />
         </div>
 
         {/* Social & Map Area */}
-        <div className="grid lg:grid-cols-2 gap-8 items-center border-t border-white/10 pt-16">
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center border-t border-white/10 pt-16">
+          <div className="flex flex-col items-center lg:items-start text-center lg:text-left min-w-0">
             <h3 className="text-2xl font-bold mb-4">Connect Around the Web</h3>
             <p className="text-muted-foreground mb-8 max-w-md">Follow my journey across multiple platforms, explore open-source code, and watch educational tech videos.</p>
             <SocialGrid />

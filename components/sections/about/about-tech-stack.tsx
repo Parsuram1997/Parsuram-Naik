@@ -9,9 +9,9 @@ import {
   SiNextdotjs,
   SiFigma,
   SiGoogleplay
-} from "react-icons/si";
-import { FaJava, FaGithub } from "react-icons/fa";
-import { VscVscode } from "react-icons/vsc";
+} from "@/components/ui/brand-icons";
+import { FaJava, FaGithub } from "@/components/ui/brand-icons";
+import { VscVscode } from "@/components/ui/brand-icons";
 
 interface TechItem {
   name: string;

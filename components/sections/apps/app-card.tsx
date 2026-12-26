@@ -40,7 +40,7 @@ export function AppCard({ app, index, onNotifyClick }: AppCardProps) {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-2xl overflow-hidden bg-white/5 border border-white/10 shrink-0">
-                <img src={app.icon} alt={app.name} className="w-full h-full object-cover" />
+                <img src={app.icon} alt={app.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
               </div>
               <div>
                 <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground">

@@ -166,7 +166,7 @@ export function FAQCard({ faq, isOpen, onToggle, index }: FAQCardProps) {
                           className={`px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                             feedback === "helpful"
                               ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/50 shadow-md"
-                              : "bg-white/5 border-white/10 text-muted-foreground hover:text-white hover:bg-white/10"
+                              : "bg-slate-900/5 dark:bg-white/5 border-slate-300/70 dark:border-white/10 text-muted-foreground hover:text-foreground dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/10"
                           }`}
                         >
                           {feedback === "helpful" ? <Check className="w-3.5 h-3.5" /> : <ThumbsUp className="w-3.5 h-3.5" />}
@@ -178,7 +178,7 @@ export function FAQCard({ faq, isOpen, onToggle, index }: FAQCardProps) {
                           className={`px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                             feedback === "unhelpful"
                               ? "bg-rose-500/20 text-rose-400 border-rose-500/50 shadow-md"
-                              : "bg-white/5 border-white/10 text-muted-foreground hover:text-white hover:bg-white/10"
+                              : "bg-slate-900/5 dark:bg-white/5 border-slate-300/70 dark:border-white/10 text-muted-foreground hover:text-foreground dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/10"
                           }`}
                         >
                           {feedback === "unhelpful" ? <Check className="w-3.5 h-3.5" /> : <ThumbsDown className="w-3.5 h-3.5" />}

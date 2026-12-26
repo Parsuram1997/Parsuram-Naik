@@ -5,7 +5,7 @@ import { ChannelData } from "@/config/youtube";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Users, Video, Eye, Calendar } from "lucide-react";
-import { FiYoutube } from "react-icons/fi";
+import { FiYoutube } from "@/components/ui/brand-icons";
 
 export function ChannelCard({ channel }: { channel: ChannelData }) {
   return (
@@ -14,12 +14,12 @@ export function ChannelCard({ channel }: { channel: ChannelData }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
-      className="w-full mb-24"
+      className="w-full mb-12 md:mb-16"
     >
       <GlassCard className="overflow-hidden p-0 border-white/10 shadow-elevation">
         {/* Banner Area */}
         <div className="relative h-48 md:h-64 w-full">
-          <img src={channel.bannerUrl} alt="Channel Banner" className="w-full h-full object-cover" />
+          <img src={channel.bannerUrl} alt="Channel Banner" className="w-full h-full object-cover" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
         </div>
 
@@ -29,13 +29,13 @@ export function ChannelCard({ channel }: { channel: ChannelData }) {
             
             {/* Avatar */}
             <div className="w-32 h-32 rounded-full border-4 border-background overflow-hidden relative z-10 shadow-2xl shrink-0 bg-muted/60 pt-2 flex items-end justify-center">
-              <img src={channel.avatarUrl} alt={channel.name} className="w-full h-full object-contain object-bottom scale-105" />
+              <img src={channel.avatarUrl} alt={channel.name} className="w-full h-full object-contain object-bottom scale-105" loading="lazy" decoding="async" />
             </div>
 
             {/* Info & Buttons */}
             <div className="flex-grow text-center md:text-left flex flex-col md:flex-row justify-between items-center md:items-end gap-6 w-full">
               <div className="mb-2">
-                <h3 className="text-3xl font-heading font-bold text-foreground mb-1">{channel.name}</h3>
+                <h3 className="text-2xl sm:text-3xl font-heading font-bold text-foreground mb-1">{channel.name}</h3>
                 <p className="text-sm text-muted-foreground max-w-md">{channel.description}</p>
               </div>
 

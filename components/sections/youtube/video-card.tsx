@@ -24,8 +24,7 @@ export function VideoCard({ video, index }: { video: VideoData; index: number })
             <img 
               src={video.thumbnailUrl} 
               alt={video.title} 
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-            />
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" />
             {/* Play Overlay */}
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
               <PlayCircle className="w-16 h-16 text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] group-hover:scale-110 transition-transform duration-300" />

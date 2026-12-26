@@ -17,7 +17,7 @@ export function QuickLinks({ title, links }: QuickLinksProps) {
       const targetElement = document.getElementById(targetId);
 
       if (targetElement) {
-        const offset = 80;
+        const offset = 68;
         const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - offset;
         
         window.scrollTo({
@@ -32,7 +32,7 @@ export function QuickLinks({ title, links }: QuickLinksProps) {
 
   return (
     <div className="flex flex-col">
-      <h3 className="text-lg font-bold text-white mb-6 font-heading">{title}</h3>
+      <h3 className="text-lg font-bold text-foreground mb-6 font-heading">{title}</h3>
       <ul className="flex flex-col gap-3">
         {links.map((link, index) => (
           <motion.li 
@@ -45,7 +45,7 @@ export function QuickLinks({ title, links }: QuickLinksProps) {
             <a 
               href={link.href}
               onClick={(e) => handleClick(e, link.href)}
-              className="text-muted-foreground hover:text-white transition-colors group flex items-center text-sm sm:text-base cursor-pointer"
+              className="text-muted-foreground hover:text-foreground transition-colors group flex items-center text-sm sm:text-base cursor-pointer"
             >
               <span className="w-0 overflow-hidden group-hover:w-4 transition-all duration-300 ease-out flex items-center">
                 <ArrowRight className="h-3 w-3 text-primary-green" />

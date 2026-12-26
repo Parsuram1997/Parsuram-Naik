@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, MotionValue, useTransform } from "framer-motion";
-import { FaGooglePlay, FaDesktop, FaYoutube, FaRobot } from "react-icons/fa";
+import { FaGooglePlay, FaDesktop, FaYoutube, FaRobot } from "@/components/ui/brand-icons";
 
 interface HeroIllustrationProps {
   mouseX: MotionValue<number>;
@@ -20,15 +20,15 @@ export function HeroIllustration({ mouseX, mouseY }: HeroIllustrationProps) {
   const layer3Y = useTransform(mouseY, [-1, 1], [40, -40]);
 
   return (
-    <div className="relative w-full h-[500px] lg:h-[700px] flex items-center justify-center pointer-events-none overflow-hidden lg:overflow-visible">
+    <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[700px] flex items-center justify-center pointer-events-none overflow-hidden lg:overflow-visible">
       
       {/* 1. Decorative Rings */}
       <motion.div
         style={{ x: layer1X, y: layer1Y }}
         className="absolute z-0 flex items-center justify-center w-full h-full"
       >
-        <div className="absolute w-[300px] h-[300px] md:w-[450px] md:h-[450px] rounded-full border border-primary-blue/10 border-dashed animate-[spin_60s_linear_infinite]" />
-        <div className="absolute w-[380px] h-[380px] md:w-[550px] md:h-[550px] rounded-full border border-primary-green/10" />
+        <div className="absolute w-[240px] h-[240px] sm:w-[320px] sm:h-[320px] md:w-[450px] md:h-[450px] rounded-full border border-primary-blue/10 border-dashed animate-[spin_60s_linear_infinite]" />
+        <div className="absolute w-[290px] h-[290px] sm:w-[390px] sm:h-[390px] md:w-[550px] md:h-[550px] rounded-full border border-primary-green/10" />
       </motion.div>
 
       {/* 2. Portrait */}
@@ -37,7 +37,7 @@ export function HeroIllustration({ mouseX, mouseY }: HeroIllustrationProps) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="relative z-10 w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border border-white/20 shadow-[0_0_50px_rgba(37,99,235,0.4)] bg-background flex items-center justify-center backdrop-blur-md group"
+        className="relative z-10 w-44 h-44 sm:w-56 sm:h-56 md:w-72 md:h-72 rounded-full overflow-hidden border border-white/20 shadow-[0_0_50px_rgba(37,99,235,0.4)] bg-background flex items-center justify-center backdrop-blur-md group"
       >
         <div className="absolute inset-0 bg-gradient-to-tr from-primary-blue via-primary-green to-primary-blue bg-[length:200%_auto] opacity-30 group-hover:opacity-50 transition-opacity duration-500" />
         <div className="absolute bottom-0 w-[96%] h-[96%] bg-muted/80 rounded-full overflow-hidden flex items-end justify-center backdrop-blur-xl border border-white/10 shadow-[inset_0_0_20px_rgba(16,185,129,0.2)] transition-transform duration-500 group-hover:scale-105 pt-2">
@@ -51,16 +51,16 @@ export function HeroIllustration({ mouseX, mouseY }: HeroIllustrationProps) {
         style={{ x: layer2X, y: layer2Y }}
         className="absolute w-full h-full z-20 flex items-center justify-center"
       >
-        <div className="absolute top-[15%] left-[5%] px-4 py-2 rounded-full glass text-xs font-semibold shadow-soft">
+        <div className="absolute top-[10%] left-[2%] sm:left-[5%] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass text-[11px] sm:text-xs font-semibold shadow-soft">
           🤖 AI Builder
         </div>
-        <div className="absolute top-[20%] right-[5%] px-4 py-2 rounded-full glass text-xs font-semibold shadow-soft text-primary-green">
-          📱 Android Developer
+        <div className="absolute top-[22%] right-[2%] sm:right-[14%] lg:top-[24%] lg:right-[18%] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass text-[11px] sm:text-xs font-semibold shadow-soft text-primary-green">
+          📱 Android Dev
         </div>
-        <div className="absolute bottom-[20%] left-[5%] px-4 py-2 rounded-full glass text-xs font-semibold shadow-soft text-primary-blue">
+        <div className="absolute bottom-[18%] left-[2%] sm:left-[5%] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass text-[11px] sm:text-xs font-semibold shadow-soft text-primary-blue">
           💻 Web Developer
         </div>
-        <div className="absolute bottom-[15%] right-[5%] px-4 py-2 rounded-full glass text-xs font-semibold shadow-soft text-red-500">
+        <div className="absolute bottom-[10%] right-[2%] sm:right-[5%] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass text-[11px] sm:text-xs font-semibold shadow-soft text-red-500">
           ▶ YouTube Creator
         </div>
       </motion.div>

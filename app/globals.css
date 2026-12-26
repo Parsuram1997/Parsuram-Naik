@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* Colors - Light Theme */
@@ -14,7 +15,7 @@
   
   --border: #E2E8F0;
   
-  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg: rgba(255, 255, 255, 0.92);
   --glass-border: rgba(15, 23, 42, 0.12);
   
   --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
@@ -39,7 +40,7 @@
   
   --border: #1F2937;
   
-  --glass-bg: rgba(11, 17, 32, 0.65);
+  --glass-bg: rgba(15, 23, 42, 0.78);
   --glass-border: rgba(255, 255, 255, 0.1);
   
   --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
@@ -76,7 +77,7 @@
     box-sizing: border-box;
   }
   html {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   body {
     background-color: var(--background);
@@ -85,8 +86,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     position: relative;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
+    max-width: 100%;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading), sans-serif;
@@ -96,11 +98,7 @@
 @layer utilities {
   .glass {
     background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
-    transform: translateZ(0);
-    backface-visibility: hidden;
   }
   
   .text-gradient {
@@ -115,10 +113,26 @@
   .animate-gradient {
     animation: gradient 4s linear infinite;
   }
+  .animate-marquee-left {
+    animation: marquee-left 45s linear infinite;
+  }
+  .animate-marquee-right {
+    animation: marquee-right 50s linear infinite;
+  }
 }
 
 @keyframes gradient {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
+}
+
+@keyframes marquee-left {
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0%, 0, 0); }
 }

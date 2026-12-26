@@ -38,7 +38,7 @@ function Counter({ end, suffix = "", prefix = "" }: { end: number; suffix?: stri
   const formattedCount = end % 1 !== 0 ? count.toFixed(1) : count.toLocaleString();
 
   return (
-    <span ref={ref} className="font-heading font-bold text-4xl text-transparent bg-clip-text bg-gradient-to-r from-primary-blue to-primary-green">
+    <span ref={ref} className="font-heading font-bold text-xl min-[380px]:text-2xl sm:text-3xl xl:text-4xl leading-tight whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-primary-blue to-primary-green">
       {prefix}{formattedCount}{suffix}
     </span>
   );
@@ -46,7 +46,7 @@ function Counter({ end, suffix = "", prefix = "" }: { end: number; suffix?: stri
 
 export function Stats() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
       {trustStats.map((stat, idx) => (
         <motion.div
           key={stat.id}
@@ -54,10 +54,11 @@ export function Stats() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: idx * 0.1 }}
+          className={`min-w-0 ${idx === trustStats.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
         >
-          <GlassCard className="p-6 flex flex-col items-center justify-center text-center h-full border-white/5 hover:border-primary-green/30 transition-colors">
+          <GlassCard className="p-3.5 sm:p-5 md:p-6 flex flex-col items-center justify-center text-center h-full overflow-hidden border-white/5 hover:border-primary-green/30 transition-colors">
             <Counter end={stat.value} suffix={stat.suffix} prefix={stat.prefix} />
-            <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold mt-2">
+            <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wider sm:tracking-widest font-semibold mt-1.5 sm:mt-2 break-words">
               {stat.label}
             </p>
           </GlassCard>

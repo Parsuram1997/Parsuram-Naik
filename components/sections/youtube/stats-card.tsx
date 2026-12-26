@@ -112,22 +112,22 @@ export function StatsCard({ stat, index }: { stat: YouTubeStatistic; index: numb
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
     >
-      <GlassCard className={`p-6 sm:p-7 flex flex-col justify-between group border-white/10 dark:border-white/10 border-slate-200 ${theme.hoverBorder} ${theme.hoverGlow} transition-all duration-300 hover:-translate-y-1.5 h-full`}>
+      <GlassCard className={`p-4 sm:p-6 flex flex-col justify-between overflow-hidden group border-white/10 dark:border-white/10 border-slate-200 ${theme.hoverBorder} ${theme.hoverGlow} transition-all duration-300 hover:-translate-y-1.5 h-full`}>
         
         {/* Top Row: Icon Badge + Pill Tag */}
-        <div className="flex items-center justify-between gap-4 mb-6">
-          <div className={`w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${theme.bg} border ${theme.border} flex items-center justify-center ${theme.text} shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
-            <StatIcon name={stat.icon} className="w-6 h-6 sm:w-7 sm:h-7" />
+        <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 mb-4 sm:mb-6">
+          <div className={`w-10 h-10 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl bg-gradient-to-br ${theme.bg} border ${theme.border} flex items-center justify-center ${theme.text} shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
+            <StatIcon name={stat.icon} className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
 
-          <span className={`text-[10px] font-black tracking-wider uppercase px-2.5 py-1 rounded-full border ${theme.tagStyle}`}>
+          <span className={`text-[9px] sm:text-[10px] font-black tracking-wider uppercase px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border whitespace-nowrap ${theme.tagStyle}`}>
             {theme.tag}
           </span>
         </div>
 
         {/* Metric Value */}
         <div className="mb-2">
-          <span className={`text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r ${theme.gradText}`}>
+          <span className={`text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-extrabold font-heading whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r ${theme.gradText}`}>
             {count}{stat.suffix}
           </span>
         </div>

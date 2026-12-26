@@ -44,7 +44,7 @@ export default async function SupportPage({ params }: AppParams) {
         title: "Contact Support", 
         content: [
           `If you are experiencing any issues with <strong>${app.name}</strong>, our support team is here to help.`,
-          `You can reach us directly at: <br/><br/><a href="mailto:${app.supportEmail}" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary-blue/10 text-primary-blue hover:bg-primary-blue/20 transition-colors font-medium text-lg">✉️ ${app.supportEmail}</a><br/><br/>`,
+          `You can reach us directly at: <br/><br/><a href="mailto:${app.supportEmail}" class="inline-flex items-center justify-center max-w-full break-all px-4 sm:px-6 py-3 rounded-xl bg-primary-blue/10 text-primary-blue hover:bg-primary-blue/20 transition-colors font-medium text-sm sm:text-lg">✉️ ${app.supportEmail}</a><br/><br/>`,
           "We typically respond within 24-48 hours. Please include your device model and app version for faster resolution."
         ] 
       },

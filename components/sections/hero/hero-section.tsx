@@ -9,7 +9,7 @@ import { SocialIcon } from "@/components/ui/social-icon";
 import { HeroIllustration } from "./hero-illustration";
 import { HeroStats } from "./hero-stats";
 
-import { FaYoutube, FaInstagram, FaFacebookF, FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaYoutube, FaInstagram, FaFacebookF, FaGithub, FaLinkedinIn } from "@/components/ui/brand-icons";
 import { Mail, ArrowRight, ChevronDown, Download } from "lucide-react";
 import { useResumeModal } from "@/components/providers/resume-provider";
 
@@ -66,7 +66,7 @@ export function HeroSection() {
   return (
     <section 
       id="home"
-      className="relative min-h-[100dvh] pt-[80px] pb-32 lg:pb-24 overflow-hidden flex flex-col justify-center"
+      className="relative min-h-[100dvh] pt-[72px] sm:pt-[84px] pb-14 lg:pb-20 overflow-x-clip flex flex-col justify-center"
       onMouseMove={handleMouseMove}
     >
       {/* --- Premium Background --- */}
@@ -100,31 +100,31 @@ export function HeroSection() {
       </div>
       {/* ------------------------- */}
 
-      <Container className="relative z-10 flex flex-col flex-1 justify-center mt-10 md:mt-20 lg:mt-0">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <Container className="relative z-10 flex flex-col flex-1 justify-center mt-4 md:mt-16 lg:mt-0">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
           
           {/* LEFT SIDE: Content */}
           <motion.div 
             variants={containerVariants}
             initial="hidden"
             animate="show"
-            className="flex flex-col items-start order-2 lg:order-1 mt-8 lg:mt-0"
+            className="flex flex-col items-start min-w-0 order-2 lg:order-1 mt-4 lg:mt-0"
           >
-            <motion.h1 variants={itemVariants} className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6 text-foreground tracking-tight">
+            <motion.h1 variants={itemVariants} className="w-full font-heading text-[1.65rem] min-[390px]:text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] mb-6 text-foreground tracking-tight break-words">
               <AnimatedName />
-              <span className="block h-4"></span>
+              <span className="block h-3 sm:h-4"></span>
               <GradientText>Android Developer.</GradientText>
               <br />
               <GradientText>AI Builder.</GradientText>
               <br />
               <GradientText>Computer Educator.</GradientText>
-              <span className="block h-4"></span>
-              <span className="text-3xl sm:text-4xl text-foreground/90">Building Apps that solve real-world problems.</span>
+              <span className="block h-3 sm:h-4"></span>
+              <span className="text-xl min-[390px]:text-2xl sm:text-4xl text-foreground/90">Building Apps that solve real-world problems.</span>
             </motion.h1>
 
             <motion.p 
               variants={itemVariants}
-              className="text-lg md:text-xl text-muted-foreground max-w-[600px] mb-10 leading-relaxed font-medium"
+              className="w-full text-base sm:text-lg md:text-xl text-muted-foreground max-w-[600px] mb-8 sm:mb-10 leading-relaxed font-medium"
             >
               I design and build modern Android applications, intelligent web platforms and educational content that help thousands of people learn technology, manage money smarter and build digital products.
             </motion.p>
@@ -165,7 +165,7 @@ export function HeroSection() {
             </motion.p>
 
             {/* Social Links */}
-            <motion.div variants={itemVariants} className="flex items-center gap-3 md:gap-4">
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2.5 sm:gap-3 md:gap-4">
               <SocialIcon title="YouTube" href="https://www.youtube.com/@me.parsuramnaik" icon={<FaYoutube className="h-5 w-5 hover:text-red-500 transition-colors" />} />
               <SocialIcon title="Instagram" href="https://www.instagram.com/instantaiupdate/" icon={<FaInstagram className="h-5 w-5 hover:text-pink-500 transition-colors" />} />
               <SocialIcon title="Facebook" href="https://www.facebook.com/profile.php?id=61575542696446" icon={<FaFacebookF className="h-5 w-5 hover:text-blue-500 transition-colors" />} />
@@ -176,12 +176,12 @@ export function HeroSection() {
           </motion.div>
 
           {/* RIGHT SIDE: Illustration */}
-          <div className="w-full order-1 lg:order-2 flex justify-center mt-0 lg:mt-0">
+          <div className="w-full min-w-0 order-1 lg:order-2 flex justify-center mt-0 lg:mt-0">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
-              className="w-full max-w-[500px] lg:max-w-none"
+              className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none"
             >
               <HeroIllustration mouseX={smoothX} mouseY={smoothY} />
             </motion.div>

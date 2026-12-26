@@ -30,21 +30,21 @@ export default async function ChangelogPage({ params }: AppParams) {
   }
 
   return (
-    <main className="min-h-screen pt-32 pb-24 relative z-0 overflow-hidden">
+    <main className="min-h-screen pt-20 sm:pt-24 pb-24 relative z-0 overflow-x-clip">
       {/* Background Decor Ambient Mesh Glows */}
-      <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-primary-blue/10 rounded-full blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-primary-green/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-primary-blue/10 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-primary-green/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <Container className="max-w-4xl relative z-10">
         
-        <div className="bg-white/[0.02] border border-white/5 rounded-[2.5rem] p-8 md:p-14 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-primary-blue/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="bg-white/[0.02] border border-white/5 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-14 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-primary-blue/5 rounded-full blur-3xl pointer-events-none"></div>
           <div className="flex flex-col md:flex-row items-start md:items-center gap-6 mb-14 border-b border-white/5 pb-10 relative z-10">
             <div className="w-16 h-16 rounded-[1.25rem] bg-teal-500/10 flex items-center justify-center text-teal-500 shrink-0 border border-teal-500/20 shadow-[inset_0_0_20px_rgba(20,184,166,0.1)]">
               <FileClock className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-4xl md:text-6xl font-heading font-extrabold tracking-tight mb-2">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-heading font-extrabold tracking-tight mb-2 break-words">
                 <span className="bg-clip-text text-transparent bg-gradient-to-br from-white via-white/90 to-white/30">
                   Release Notes
                 </span>

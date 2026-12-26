@@ -30,8 +30,7 @@ export function FeaturedArticle({ article }: { article: Article }) {
           <img 
             src={article.thumbnail} 
             alt={article.title} 
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-          />
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background via-background/60 to-transparent" />
           
           <div className="absolute top-6 left-6 px-3.5 py-1 rounded-full bg-primary-blue/20 text-primary-blue border border-primary-blue/50 text-xs font-extrabold tracking-widest backdrop-blur-md">

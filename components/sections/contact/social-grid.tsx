@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { socialLinks } from "@/config/contact";
-import { FaYoutube, FaLinkedin, FaGithub, FaInstagram, FaFacebook, FaTwitter, FaTelegram } from "react-icons/fa";
+import { FaYoutube, FaLinkedin, FaGithub, FaInstagram, FaFacebook, FaTwitter, FaTelegram } from "@/components/ui/brand-icons";
 import { Mail } from "lucide-react";
 
 export function SocialGrid() {
@@ -36,7 +36,7 @@ export function SocialGrid() {
           transition={{ delay: idx * 0.05, type: "spring", stiffness: 200, damping: 10 }}
           whileHover={{ scale: 1.15, rotate: 5 }}
           whileTap={{ scale: 0.95 }}
-          className="relative group w-14 h-14 rounded-full glass bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground hover:text-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,170,0.3)] hover:border-primary-green/50"
+          className="relative group w-14 h-14 rounded-full glass bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-muted-foreground hover:text-primary-blue dark:hover:text-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(16,185,129,0.28)] hover:border-primary-green/50"
         >
           {getIcon(social.icon)}
           

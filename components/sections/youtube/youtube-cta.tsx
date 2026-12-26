@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 import { PlayCircle } from "lucide-react";
-import { FiYoutube } from "react-icons/fi";
+import { FiYoutube } from "@/components/ui/brand-icons";
 
 export function YouTubeCTA() {
   return (

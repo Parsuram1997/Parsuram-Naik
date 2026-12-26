@@ -14,14 +14,14 @@ import { Target, ShieldCheck } from "lucide-react";
 
 export function JourneySection() {
   return (
-    <section id="journey" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="journey" className="relative py-10 md:py-16 overflow-hidden">
       {/* Background Decor */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(var(--primary-green),0.05)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute top-[10%] left-[-10%] w-[50%] h-[50%] bg-primary-blue/5 rounded-full blur-[150px] pointer-events-none -z-10" />
+      <div className="absolute top-[10%] left-[-10%] w-[50%] h-[50%] bg-primary-blue/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <Container>
         {/* Header */}
-        <div className="flex flex-col items-center text-center max-w-[700px] mx-auto mb-20">
+        <div className="flex flex-col items-center text-center max-w-[700px] mx-auto mb-10 md:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -55,14 +55,14 @@ export function JourneySection() {
         </div>
 
         {/* Section 1: Achievement Counters */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-32">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-14 md:mb-14">
           {achievementsData.map((achievement, index) => (
             <AchievementCard key={achievement.id} achievement={achievement} index={index} />
           ))}
         </div>
 
         {/* Section 2: Timeline */}
-        <div className="mb-32">
+        <div className="mb-14 md:mb-14">
           <div className="text-center mb-16">
             <h3 className="text-3xl font-heading font-bold mb-4">Professional Timeline</h3>
             <p className="text-muted-foreground">The milestones that shaped my career.</p>
@@ -71,7 +71,7 @@ export function JourneySection() {
         </div>
 
         {/* Section 3: Current Focus (4-3-2-1 Full-Width Pyramid Layout) */}
-        <div className="mb-32">
+        <div className="mb-14 md:mb-14">
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-primary-blue/30 text-xs font-semibold text-primary-blue tracking-wider uppercase mb-3">
               ⚡ Active Pursuit
@@ -158,7 +158,7 @@ export function JourneySection() {
         </div>
 
         {/* Section 4: Goals & Section 5: Values */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-32">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-14 md:mb-14">
           <div>
             <div className="mb-8">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-primary-blue/30 text-xs font-semibold text-primary-blue tracking-wider uppercase mb-3">

@@ -40,14 +40,14 @@ export function AcademySection() {
   const featuredCourse = coursesData.find(c => c.featured);
 
   return (
-    <section id="courses" className="relative py-24 md:py-32 overflow-hidden border-y dark:border-white/5 border-slate-200">
+    <section id="courses" className="relative py-10 md:py-16 overflow-hidden border-y dark:border-white/5 border-slate-200">
       {/* Background Decor */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(var(--primary-blue),0.05)_0%,transparent_70%)] pointer-events-none" />
       
       <Container>
         
         {/* Header */}
-        <div className="flex flex-col items-center text-center max-w-[700px] mx-auto mb-20">
+        <div className="flex flex-col items-center text-center max-w-[700px] mx-auto mb-10 md:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -91,7 +91,7 @@ export function AcademySection() {
         />
 
         {/* Course Grid */}
-        <div className="mb-32 min-h-[400px]">
+        <div className="mb-14 md:mb-14 min-h-[400px]">
           <AnimatePresence mode="popLayout">
             {filteredCourses.length > 0 ? (
               <motion.div 
@@ -120,7 +120,7 @@ export function AcademySection() {
         </div>
 
         {/* Why Learn From Me */}
-        <div className="mb-32">
+        <div className="mb-14 md:mb-14">
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-primary-green/30 text-xs font-semibold text-primary-green tracking-wider uppercase mb-3">
               ⚡ Teaching Methodology
@@ -179,7 +179,7 @@ export function AcademySection() {
         </div>
 
         {/* Roadmap Block */}
-        <div className="mb-24">
+        <div className="mb-12 md:mb-16">
           <div className="text-center max-w-[600px] mx-auto mb-12">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-primary-green/30 text-xs font-semibold text-primary-green tracking-wider uppercase mb-3">
               📍 Structured Path

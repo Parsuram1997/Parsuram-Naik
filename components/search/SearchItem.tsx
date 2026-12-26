@@ -2,7 +2,7 @@
 
 import { SearchItemType } from "./searchData";
 import { Smartphone, Globe, GraduationCap, FileText, LayoutTemplate, HelpCircle, Mail, User } from "lucide-react";
-import { FaYoutube } from "react-icons/fa6";
+import { FaYoutube } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/utils";
 
 interface SearchItemProps {

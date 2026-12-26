@@ -12,7 +12,7 @@ export function HelpCTA() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="mt-20 text-center"
+      className="mt-10 md:mt-14 text-center"
     >
       <GlassCard className="w-full p-8 md:p-12 border-white/10 dark:border-white/10 border-slate-200 bg-gradient-to-b from-background to-primary-blue/5">
         <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary-blue mx-auto mb-6">
@@ -28,7 +28,7 @@ export function HelpCTA() {
           <Button size="lg" className="rounded-full bg-gradient-to-r from-primary-blue to-primary-green text-white font-bold w-full sm:w-auto">
             <MessageSquare className="w-4 h-4 mr-2" /> Contact Me
           </Button>
-          <Button size="lg" variant="outline" className="rounded-full border-white/20 hover:bg-white/10 hover:text-white w-full sm:w-auto">
+          <Button size="lg" variant="outline" className="rounded-full border-slate-300 dark:border-white/20 hover:bg-slate-200 dark:hover:bg-white/10 hover:text-foreground w-full sm:w-auto">
             <Mail className="w-4 h-4 mr-2" /> Send Email
           </Button>
         </div>

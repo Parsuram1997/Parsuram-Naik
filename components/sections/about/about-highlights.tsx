@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Smartphone, Layout, GraduationCap, LucideIcon } from "lucide-react";
-import { FaYoutube } from "react-icons/fa";
+import { FaYoutube } from "@/components/ui/brand-icons";
 import { IconType } from "react-icons";
 
 // Map string icon names from config to actual Lucide components

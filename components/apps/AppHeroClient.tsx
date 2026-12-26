@@ -6,7 +6,7 @@ import { Download, Star, ShieldCheck, Activity, Zap, Shield, Smartphone, ArrowRi
 
 export function AppHeroClient({ app }: { app: AppData }) {
   return (
-    <div className="relative w-full overflow-hidden rounded-[2.5rem] bg-black/40 border border-white/10 glass mb-16 p-6 md:p-12">
+    <div className="relative w-full overflow-hidden rounded-3xl sm:rounded-[2.5rem] bg-black/40 border border-white/10 glass mb-16 p-5 sm:p-8 md:p-12">
       {/* Background Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[2.5rem]">
         <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary-blue/20 blur-3xl transform-gpu" />
@@ -29,8 +29,7 @@ export function AppHeroClient({ app }: { app: AppData }) {
                 <img 
                   src={app.icon} 
                   alt={`${app.name} icon`} 
-                  className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
-                />
+                  className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
               </div>
               
               {/* Category Badge Floating on Icon */}
@@ -50,7 +49,7 @@ export function AppHeroClient({ app }: { app: AppData }) {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="flex flex-wrap items-center gap-3 mb-4"
               >
-                <h1 className="text-4xl md:text-6xl font-heading font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/60">
+                <h1 className="text-3xl sm:text-4xl md:text-6xl font-heading font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/60 break-words">
                   {app.name}
                 </h1>
                 {app.status === "Stable" && (
@@ -109,7 +108,7 @@ export function AppHeroClient({ app }: { app: AppData }) {
                     href={app.playStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-white text-black font-bold hover:scale-[1.02] active:scale-[0.98] transition-all overflow-hidden"
+                    className="group relative flex items-center justify-center gap-3 w-full sm:w-auto px-6 sm:px-8 py-4 rounded-2xl bg-white text-black font-bold hover:scale-[1.02] active:scale-[0.98] transition-all overflow-hidden"
                   >
                     <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-black/5 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
                     <Download className="w-5 h-5" />
@@ -118,7 +117,7 @@ export function AppHeroClient({ app }: { app: AppData }) {
                 )}
                 <a 
                   href="#features"
-                  className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/5 text-white font-semibold hover:bg-white/10 transition-colors border border-white/10 glass"
+                  className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-4 rounded-2xl bg-white/5 text-white font-semibold hover:bg-white/10 transition-colors border border-white/10 glass"
                 >
                   <Zap className="w-5 h-5 text-yellow-400" />
                   View Features

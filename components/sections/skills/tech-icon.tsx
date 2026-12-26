@@ -16,9 +16,9 @@ import {
   SiGit,
   SiGithub,
   SiPostman
-} from "react-icons/si";
-import { FaJava } from "react-icons/fa";
-import { VscVscode } from "react-icons/vsc";
+} from "@/components/ui/brand-icons";
+import { FaJava } from "@/components/ui/brand-icons";
+import { VscVscode } from "@/components/ui/brand-icons";
 import { 
   Database, 
   Layers, 

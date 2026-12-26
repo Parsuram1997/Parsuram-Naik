@@ -17,10 +17,10 @@ export function ResumeCTA() {
       transition={{ duration: 0.8 }}
       className="w-full text-center"
     >
-      <GlassCard className="relative overflow-hidden p-8 sm:p-12 md:p-16 border-white/10 dark:border-primary-blue/30 border-slate-200 shadow-2xl group transition-all duration-500 hover:shadow-[0_0_50px_rgba(37,99,235,0.15)]">
+      <GlassCard className="relative overflow-hidden p-5 sm:p-12 md:p-16 border-white/10 dark:border-primary-blue/30 border-slate-200 shadow-2xl group transition-all duration-500 hover:shadow-[0_0_50px_rgba(37,99,235,0.15)]">
         
         {/* Ambient Glow & Mesh Background */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gradient-to-r from-primary-blue/15 via-primary-green/15 to-purple-500/15 rounded-full blur-[100px] pointer-events-none -z-10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gradient-to-r from-primary-blue/15 via-primary-green/15 to-purple-500/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
         <div className="relative z-10 flex flex-col items-center max-w-3xl mx-auto">
           
@@ -43,7 +43,7 @@ export function ResumeCTA() {
             <FileText className="w-9 h-9 sm:w-10 sm:h-10 text-primary-blue" />
           </div>
           
-          <h3 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-foreground mb-4 leading-tight">
+          <h3 className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-foreground mb-4 leading-tight">
             Want to Know <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-blue to-primary-green">More?</span>
           </h3>
           

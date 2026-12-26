@@ -38,7 +38,7 @@ export function LocationMap() {
         <Button
           size="sm"
           variant="outline"
-          className="rounded-full h-8 text-xs border-white/20 hover:bg-white/10 hover:text-white shrink-0 group/btn"
+          className="rounded-full h-8 text-xs border-slate-300 dark:border-white/20 hover:bg-slate-200 dark:hover:bg-white/10 hover:text-foreground shrink-0 group/btn"
           onClick={() => window.open("https://maps.google.com/?q=Bhubaneswar,+Odisha,+India", "_blank")}
         >
           Open Map <ExternalLink className="w-3 h-3 ml-1 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />

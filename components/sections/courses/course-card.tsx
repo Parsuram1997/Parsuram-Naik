@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { CourseData } from "@/config/courses";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
-import { Clock, Globe, Users, Star, BookOpen, Lock, PlayCircle, FolderCode } from "lucide-react";
+import { Clock, Globe, Users, Star, BookOpen, Lock, PlayCircle, FolderCode, Bell } from "lucide-react";
 
 export function CourseCard({ course, index }: { course: CourseData; index: number }) {
   
@@ -13,7 +13,7 @@ export function CourseCard({ course, index }: { course: CourseData; index: numbe
       case "Free": return "bg-green-500/20 text-green-400 border-green-500/50";
       case "Premium": return "bg-primary-blue/20 text-primary-blue border-primary-blue/50";
       case "Coming Soon": return "bg-orange-500/20 text-orange-400 border-orange-500/50";
-      default: return "bg-white/10 text-white border-white/20";
+      default: return "bg-slate-200/80 dark:bg-white/10 text-foreground border-slate-300 dark:border-white/20";
     }
   };
 
@@ -41,8 +41,7 @@ export function CourseCard({ course, index }: { course: CourseData; index: numbe
           <img 
             src={course.thumbnailUrl} 
             alt={course.title} 
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-          />
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" />
           {/* Status Badge */}
           <div className={`absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest border backdrop-blur-md ${getBadgeColor(course.status)}`}>
             {course.status}
@@ -85,15 +84,15 @@ export function CourseCard({ course, index }: { course: CourseData; index: numbe
 
           {/* Action Button */}
           <Button 
-            className={`w-full rounded-full group/btn font-bold transition-all ${
-              course.status === "Coming Soon" ? "bg-white/10 text-white hover:bg-white/20" : 
-              course.status === "Free" ? "bg-primary-green hover:bg-primary-green/90 text-background" : 
-              "bg-gradient-to-r from-primary-blue to-primary-green text-white hover:opacity-90"
+            className={`w-full rounded-full group/btn font-bold transition-all border-0 text-white ${
+              course.status === "Coming Soon" ? "bg-gradient-to-r from-orange-500 to-amber-500 shadow-[0_0_20px_rgba(249,115,22,0.25)] hover:shadow-[0_0_25px_rgba(249,115,22,0.45)] hover:opacity-95" : 
+              course.status === "Free" ? "bg-none bg-primary-green hover:bg-primary-green/90" : 
+              "bg-gradient-to-r from-primary-blue to-primary-green hover:opacity-95"
             }`}
           >
             {course.status === "Free" && <><PlayCircle className="w-4 h-4 mr-2" /> Start Learning</>}
             {course.status === "Premium" && <><Lock className="w-4 h-4 mr-2" /> Enroll Now</>}
-            {course.status === "Coming Soon" && "Notify Me"}
+            {course.status === "Coming Soon" && <><Bell className="w-4 h-4 mr-2" /> Notify Me</>}
           </Button>
         </div>
       </GlassCard>

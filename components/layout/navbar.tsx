@@ -72,7 +72,7 @@ export function Navbar() {
       const element = document.getElementById(id);
       if (element) {
         setTimeout(() => {
-          const offset = 80;
+          const offset = 68;
           const targetPosition = element.getBoundingClientRect().top + window.scrollY - offset;
           window.scrollTo({ top: targetPosition, behavior: "smooth" });
         }, 100);
@@ -85,7 +85,7 @@ export function Navbar() {
   const scrollToContact = () => {
     const targetElement = document.getElementById("contact");
     if (targetElement) {
-      const offset = 80;
+      const offset = 68;
       const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: targetPosition, behavior: "smooth" });
       history.pushState(null, "", "#contact");
@@ -107,23 +107,23 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 py-4 h-[76px] transition-colors duration-150 ease-out px-6 sm:px-8 md:px-12",
+          "fixed top-0 left-0 right-0 z-40 h-14 sm:h-16 flex items-center transition-colors duration-150 ease-out px-4 sm:px-6 lg:px-8",
           isScrolled 
-            ? "glass shadow-soft border-b dark:border-white/10 border-slate-200 bg-background/80 backdrop-blur-xl" 
+            ? "glass shadow-soft border-b dark:border-white/10 border-slate-200 bg-background/85 backdrop-blur-xl" 
             : "bg-transparent border-transparent shadow-none"
         )}
       >
-        <div className="mx-auto w-full max-w-7xl px-2 sm:px-4">
-          <div className="flex items-center justify-between w-full gap-4">
+        <div className="mx-auto w-full max-w-7xl">
+          <div className="flex items-center justify-between w-full gap-3 sm:gap-4">
             
             {/* LEFT: Logo */}
-            <Link href="/" onClick={scrollToHome} className="group flex items-center h-full min-w-0 shrink overflow-hidden max-w-[55%] sm:max-w-none">
+            <Link href="/" onClick={scrollToHome} className="group flex items-center min-w-0 flex-1 lg:flex-initial">
               <motion.div 
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="flex items-center gap-2 font-heading font-bold text-lg sm:text-2xl tracking-tight transition-all duration-300 group-hover:drop-shadow-[0_0_15px_rgba(37,99,235,0.5)] min-w-0"
+                className="flex items-center gap-2 font-heading font-bold text-base sm:text-xl tracking-tight transition-all duration-300 group-hover:drop-shadow-[0_0_15px_rgba(37,99,235,0.5)] min-w-0"
               >
-                <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-primary-blue to-primary-green p-0.5 shadow-lg overflow-hidden border border-white/20 shrink-0">
+                <div className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-primary-blue to-primary-green p-0.5 shadow-lg overflow-hidden border border-white/20 shrink-0">
                   <img src="/parsuram.png" alt="Parsuram Naik" className="w-full h-full object-cover object-top rounded-[10px]" />
                 </div>
                 <span className="truncate">PARSURAM <span className="text-primary-blue">NAIK</span></span>
@@ -156,8 +156,9 @@ export function Navbar() {
             </div>
 
             {/* Mobile Menu Toggle */}
-            <div className="flex lg:hidden items-center gap-2 shrink-0 pr-4">
+            <div className="flex lg:hidden items-center shrink-0">
               <button
+                aria-label="Open menu"
                 className="p-2 glass rounded-xl text-foreground hover:bg-white/10 transition-colors shrink-0"
                 onClick={() => setIsMobileMenuOpen(true)}
               >

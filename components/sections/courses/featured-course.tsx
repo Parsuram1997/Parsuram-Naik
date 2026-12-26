@@ -16,7 +16,7 @@ export function FeaturedCourse({ course }: { course: CourseData }) {
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
-      className="w-full mb-24"
+      className="w-full mb-12 md:mb-16"
     >
       <GlassCard className="p-0 overflow-hidden border-white/10 dark:border-primary-green/30 border-slate-200 shadow-lg hover:shadow-2xl transition-all duration-500 flex flex-col lg:flex-row">
         
@@ -25,8 +25,7 @@ export function FeaturedCourse({ course }: { course: CourseData }) {
           <img 
             src={course.thumbnailUrl} 
             alt={course.title} 
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-          />
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-background/90 via-background/40 to-transparent" />
           
           <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-primary-green/20 text-primary-green border border-primary-green/50 text-xs font-bold uppercase tracking-widest backdrop-blur-md shadow-md inline-flex items-center gap-1.5">
@@ -36,7 +35,7 @@ export function FeaturedCourse({ course }: { course: CourseData }) {
         </div>
 
         {/* Right: Content (Day & Night Theme High-Contrast Visibility) */}
-        <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center relative z-10 bg-background/95 lg:bg-background/90 backdrop-blur-md">
+        <div className="lg:w-1/2 p-5 sm:p-8 lg:p-12 flex flex-col justify-center relative z-10 bg-background/95 lg:bg-background/90 backdrop-blur-md">
           <h3 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground mb-4 leading-snug">
             {course.title}
           </h3>

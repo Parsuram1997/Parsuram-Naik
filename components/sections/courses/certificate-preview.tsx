@@ -116,12 +116,12 @@ export function CertificatePreview() {
             </p>
 
             {/* Recipient Name */}
-            <div className="flex items-center gap-2 my-1">
-              <span className="text-amber-400 text-xs sm:text-sm">❖</span>
-              <h3 className="whitespace-nowrap text-lg sm:text-2xl md:text-3xl font-serif font-bold text-amber-300 tracking-widest uppercase drop-shadow-sm border-b border-amber-400/40 pb-0.5 px-3">
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 my-1 max-w-full">
+              <span className="text-amber-400 text-xs sm:text-sm shrink-0">❖</span>
+              <h3 className="text-base sm:text-2xl md:text-3xl font-serif font-bold text-amber-300 tracking-wider sm:tracking-widest uppercase drop-shadow-sm border-b border-amber-400/40 pb-0.5 px-2 sm:px-3 break-words text-center">
                 {studentName.trim() || "PARSURAM NAIK"}
               </h3>
-              <span className="text-amber-400 text-xs sm:text-sm">❖</span>
+              <span className="text-amber-400 text-xs sm:text-sm shrink-0">❖</span>
             </div>
 
             <p className="text-[10px] sm:text-xs font-serif italic text-amber-200/80 mt-1 mb-2">
@@ -130,11 +130,11 @@ export function CertificatePreview() {
 
             {/* Course Ribbon Banner */}
             <div className="relative my-1 max-w-xl w-full">
-              <div className="relative px-4 sm:px-6 py-2.5 bg-[#0a162c] border border-amber-400/70 rounded-lg shadow-sm text-center flex flex-col items-center justify-center gap-0.5">
-                <h5 className="whitespace-nowrap text-xs sm:text-sm md:text-base font-bold font-heading text-white uppercase tracking-wider">
+              <div className="relative px-3 sm:px-6 py-2.5 bg-[#0a162c] border border-amber-400/70 rounded-lg shadow-sm text-center flex flex-col items-center justify-center gap-0.5">
+                <h5 className="text-[11px] sm:text-sm md:text-base font-bold font-heading text-white uppercase tracking-wide sm:tracking-wider">
                   MASTER ANDROID DEVELOPMENT
                 </h5>
-                <span className="whitespace-nowrap text-amber-400 text-[10px] sm:text-xs font-bold tracking-wider uppercase">
+                <span className="text-amber-400 text-[9px] sm:text-xs font-bold tracking-wide sm:tracking-wider uppercase">
                   (ALL PRODUCTS INCLUDED)
                 </span>
               </div>
@@ -151,17 +151,17 @@ export function CertificatePreview() {
               
               <div className="flex flex-col items-center justify-center sm:border-r border-amber-400/20 px-1">
                 <span className="text-[9px] font-mono uppercase tracking-wider text-amber-300/70">CERTIFICATE ID</span>
-                <span className="text-[10px] sm:text-xs font-mono font-bold text-amber-200 whitespace-nowrap">PAA-2025-0718-1001</span>
+                <span className="text-[9px] sm:text-xs font-mono font-bold text-amber-200 break-all sm:whitespace-nowrap">PAA-2025-0718-1001</span>
               </div>
 
               <div className="flex flex-col items-center justify-center sm:border-r border-amber-400/20 px-1">
                 <span className="text-[9px] font-mono uppercase tracking-wider text-amber-300/70">ISSUE DATE</span>
-                <span className="text-[10px] sm:text-xs font-mono font-bold text-amber-200 whitespace-nowrap">18 July 2026</span>
+                <span className="text-[9px] sm:text-xs font-mono font-bold text-amber-200 sm:whitespace-nowrap">18 July 2026</span>
               </div>
 
               <div className="flex flex-col items-center justify-center sm:border-r border-amber-400/20 px-1">
                 <span className="text-[9px] font-mono uppercase tracking-wider text-amber-300/70">COMPLETION DATE</span>
-                <span className="text-[10px] sm:text-xs font-mono font-bold text-amber-200 whitespace-nowrap">18 July 2026</span>
+                <span className="text-[9px] sm:text-xs font-mono font-bold text-amber-200 sm:whitespace-nowrap">18 July 2026</span>
               </div>
 
               <div className="flex flex-col items-center justify-center sm:border-r border-amber-400/20 px-1">
@@ -171,7 +171,7 @@ export function CertificatePreview() {
 
               <div className="flex flex-col items-center justify-center col-span-2 sm:col-span-1 px-1 mt-1 sm:mt-0">
                 <span className="text-[9px] font-mono uppercase tracking-wider text-amber-300/70">COURSE DURATION</span>
-                <span className="text-[10px] sm:text-xs font-mono font-bold text-amber-200 whitespace-nowrap">Lifetime Access</span>
+                <span className="text-[9px] sm:text-xs font-mono font-bold text-amber-200 sm:whitespace-nowrap">Lifetime Access</span>
               </div>
 
             </div>
@@ -180,24 +180,24 @@ export function CertificatePreview() {
             <div className="flex flex-row w-full justify-between items-center gap-2 mt-1 px-2 sm:px-6">
               
               {/* Left Signature */}
-              <div className="text-center flex flex-col items-center w-1/3">
-                <h4 className="whitespace-nowrap font-serif italic text-sm sm:text-lg text-amber-300 font-bold tracking-wide">
+              <div className="text-center flex flex-col items-center w-1/3 min-w-0">
+                <h4 className="font-serif italic text-xs sm:text-lg text-amber-300 font-bold tracking-wide sm:whitespace-nowrap">
                   Amit Verma
                 </h4>
-                <div className="w-24 sm:w-32 h-px bg-amber-400/40 my-0.5" />
-                <p className="whitespace-nowrap text-[9px] font-bold text-amber-400 uppercase tracking-widest">INSTRUCTOR</p>
-                <p className="whitespace-nowrap text-[8px] text-amber-200/60 hidden sm:block">Android Developer & Educator</p>
+                <div className="w-full max-w-[96px] sm:w-32 h-px bg-amber-400/40 my-0.5" />
+                <p className="text-[8px] sm:text-[9px] font-bold text-amber-400 uppercase tracking-wider sm:tracking-widest">INSTRUCTOR</p>
+                <p className="text-[8px] text-amber-200/60 hidden sm:block">Android Developer & Educator</p>
               </div>
 
               {/* Center Golden Embossed Wax Seal Stamp */}
               <div className="flex flex-col items-center shrink-0">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-600 p-0.5 shadow-md flex items-center justify-center border border-amber-200/80">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-600 p-0.5 shadow-md flex items-center justify-center border border-amber-200/80">
                   <div className="w-full h-full rounded-full bg-[#081224] flex flex-col items-center justify-center p-0.5 text-center border border-dashed border-amber-400/50">
-                    <span className="text-[7px] font-mono font-bold text-amber-400 tracking-tighter uppercase leading-none">
+                    <span className="text-[6px] sm:text-[7px] font-mono font-bold text-amber-400 tracking-tighter uppercase leading-none">
                       PARSURAM
                     </span>
-                    <span className="text-[10px] font-black text-amber-300 leading-none">AI</span>
-                    <span className="text-[6px] font-mono font-bold text-amber-400 tracking-tighter uppercase leading-none">
+                    <span className="text-[9px] sm:text-[10px] font-black text-amber-300 leading-none">AI</span>
+                    <span className="text-[5px] sm:text-[6px] font-mono font-bold text-amber-400 tracking-tighter uppercase leading-none">
                       ACADEMY
                     </span>
                   </div>
@@ -205,13 +205,13 @@ export function CertificatePreview() {
               </div>
 
               {/* Right Signature */}
-              <div className="text-center flex flex-col items-center w-1/3">
-                <h4 className="whitespace-nowrap font-serif italic text-sm sm:text-lg text-amber-300 font-bold tracking-wide">
+              <div className="text-center flex flex-col items-center w-1/3 min-w-0">
+                <h4 className="font-serif italic text-xs sm:text-lg text-amber-300 font-bold tracking-wide sm:whitespace-nowrap">
                   Parsuram Naik
                 </h4>
-                <div className="w-24 sm:w-32 h-px bg-amber-400/40 my-0.5" />
-                <p className="whitespace-nowrap text-[9px] font-bold text-amber-400 uppercase tracking-widest">DIRECTOR</p>
-                <p className="whitespace-nowrap text-[8px] text-amber-200/60 hidden sm:block">Parsuram AI Academy</p>
+                <div className="w-full max-w-[96px] sm:w-32 h-px bg-amber-400/40 my-0.5" />
+                <p className="text-[8px] sm:text-[9px] font-bold text-amber-400 uppercase tracking-wider sm:tracking-widest">DIRECTOR</p>
+                <p className="text-[8px] text-amber-200/60 hidden sm:block">Parsuram AI Academy</p>
               </div>
 
             </div>

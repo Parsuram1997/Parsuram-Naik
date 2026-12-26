@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Goal } from "@/config/journey";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Smartphone, GraduationCap, Sparkles, Globe, ArrowRight, CheckCircle2 } from "lucide-react";
-import { FiYoutube } from "react-icons/fi";
+import { FiYoutube } from "@/components/ui/brand-icons";
 
 const goalIcons: Record<string, any> = {
   current: Smartphone,

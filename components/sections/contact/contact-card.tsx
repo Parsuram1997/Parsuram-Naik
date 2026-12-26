@@ -79,8 +79,8 @@ export function ContactCard() {
     <GlassCard className="p-5 sm:p-8 md:p-10 h-full border-white/10 dark:border-white/10 border-slate-200 flex flex-col gap-6 relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950/20 via-black/50 to-purple-950/20 shadow-2xl backdrop-blur-2xl">
       
       {/* Background Decor Ambient Mesh Glows */}
-      <div className="absolute top-0 right-0 w-72 h-72 bg-primary-blue/15 rounded-full blur-[110px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-72 h-72 bg-primary-blue/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Header Badge */}
       <div className="flex items-center justify-between gap-4 mb-2 relative z-10">
@@ -111,14 +111,14 @@ export function ContactCard() {
             className={`group relative p-3 sm:p-4 rounded-2xl bg-gradient-to-r ${item.gradient} border ${item.borderColor} backdrop-blur-md flex items-center justify-between gap-2 sm:gap-4 hover:border-white/40 transition-all duration-300 ${item.glowColor} hover:-translate-y-0.5`}
           >
             <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
-              <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-black/40 border ${item.borderColor} flex items-center justify-center ${item.iconColor} shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-md`}>
+              <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/80 dark:bg-black/40 border ${item.borderColor} flex items-center justify-center ${item.iconColor} shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
                 <item.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{item.label}</p>
                   {item.badge && (
-                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/70">
+                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-900/5 dark:bg-white/5 border border-slate-300/80 dark:border-white/10 text-slate-700 dark:text-white/75">
                       {item.badge}
                     </span>
                   )}
@@ -136,7 +136,7 @@ export function ContactCard() {
                   href={item.href}
                   target={item.id === "email" || item.id === "phone" ? "_self" : "_blank"}
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-white hover:bg-white/20 transition-all"
+                  className="p-2.5 rounded-xl bg-slate-900/5 dark:bg-white/5 border border-slate-300/70 dark:border-white/10 text-slate-600 dark:text-muted-foreground hover:text-foreground dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20 transition-all"
                   title={`Open ${item.label}`}
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -146,7 +146,7 @@ export function ContactCard() {
               {(item.id === "email" || item.id === "phone") && (
                 <button
                   onClick={() => handleCopy(item.id, item.value)}
-                  className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-white hover:bg-white/20 transition-all cursor-pointer"
+                  className="p-2.5 rounded-xl bg-slate-900/5 dark:bg-white/5 border border-slate-300/70 dark:border-white/10 text-slate-600 dark:text-muted-foreground hover:text-foreground dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20 transition-all cursor-pointer"
                   title="Copy to clipboard"
                 >
                   {copiedId === item.id ? (

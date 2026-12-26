@@ -34,7 +34,7 @@ export function FAQSection() {
   };
 
   return (
-    <section id="faq" className="relative py-24 md:py-32 overflow-hidden border-t dark:border-white/5 border-slate-200">
+    <section id="faq" className="relative py-10 md:py-16 overflow-hidden border-t dark:border-white/5 border-slate-200">
       {/* Background Decor */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(var(--primary-blue),0.03)_0%,transparent_70%)] pointer-events-none" />
       

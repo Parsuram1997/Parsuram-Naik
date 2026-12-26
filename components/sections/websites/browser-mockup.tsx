@@ -55,8 +55,7 @@ export function BrowserMockup({ screenshots }: BrowserMockupProps) {
         <img
           src={screenshots[0]}
           alt="Website Screenshot"
-          className="absolute inset-0 w-full h-full object-cover object-top"
-        />
+          className="absolute inset-0 w-full h-full object-cover object-top" loading="lazy" decoding="async" />
 
         {/* Animated Slide Transitions for index > 0 */}
         <AnimatePresence>

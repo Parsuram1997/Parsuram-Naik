@@ -17,7 +17,7 @@ export function PlaylistCard({ playlist, index }: { playlist: PlaylistData; inde
       <a href={playlist.youtubeUrl} target="_blank" rel="noopener noreferrer" className="block h-full group">
         <GlassCard className="p-4 flex items-center gap-6 border-white/5 group-hover:border-primary-green/30 transition-all duration-300 h-full group-hover:-translate-y-1">
           <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-xl overflow-hidden shrink-0">
-            <img src={playlist.thumbnailUrl} alt={playlist.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <img src={playlist.thumbnailUrl} alt={playlist.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async" />
             <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
               <ListVideo className="w-6 h-6 text-white mb-1" />
               <span className="text-[10px] font-bold text-white uppercase tracking-wider">Play All</span>

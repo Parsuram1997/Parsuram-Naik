@@ -22,7 +22,7 @@ export function TestimonialsSection() {
   const marqueeRow2 = [...row2, ...row2];
 
   return (
-    <section id="testimonials" className="relative py-24 md:py-32 overflow-hidden dark:bg-black/40 bg-slate-100/70 border-t dark:border-white/5 border-slate-200">
+    <section id="testimonials" className="relative py-10 md:py-16 overflow-hidden dark:bg-black/40 bg-slate-100/70 border-t dark:border-white/5 border-slate-200">
       {/* Background Decor */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(var(--primary-green),0.03)_0%,transparent_70%)] pointer-events-none" />
       
@@ -65,7 +65,7 @@ export function TestimonialsSection() {
         {featuredTestimonial && <FeaturedReview testimonial={featuredTestimonial} />}
 
         {/* --- DUAL INFINITE AUTO-SCROLLING MARQUEE (CONTAINED WITHIN SECTION WIDTH) --- */}
-        <div className="relative w-full overflow-hidden rounded-3xl mb-32 space-y-6 group/marquee py-4">
+        <div className="relative w-full overflow-hidden rounded-3xl mb-12 md:mb-16 space-y-4 group/marquee py-3">
           
           {/* Left & Right Gradient Fade Masks */}
           <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-slate-100/90 dark:from-background via-slate-100/60 dark:via-background/80 to-transparent z-20" />
@@ -73,38 +73,24 @@ export function TestimonialsSection() {
 
           {/* ROW 1: Auto-scrolls LEFT infinitely */}
           <div className="flex overflow-hidden">
-            <motion.div
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 45,
-                ease: "linear",
-              }}
-              className="flex gap-6 w-max group-hover/marquee:[animation-play-state:paused]"
+            <div
+              className="flex gap-4 w-max animate-marquee-left group-hover/marquee:[animation-play-state:paused] will-change-transform"
             >
               {marqueeRow1.map((testimonial, idx) => (
                 <TestimonialCard key={`row1-${testimonial.id}-${idx}`} testimonial={testimonial} index={idx} />
               ))}
-            </motion.div>
+            </div>
           </div>
 
           {/* ROW 2: Auto-scrolls RIGHT infinitely */}
           <div className="flex overflow-hidden">
-            <motion.div
-              animate={{ x: ["-50%", "0%"] }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 50,
-                ease: "linear",
-              }}
-              className="flex gap-6 w-max group-hover/marquee:[animation-play-state:paused]"
+            <div
+              className="flex gap-4 w-max animate-marquee-right group-hover/marquee:[animation-play-state:paused] will-change-transform"
             >
               {marqueeRow2.map((testimonial, idx) => (
                 <TestimonialCard key={`row2-${testimonial.id}-${idx}`} testimonial={testimonial} index={idx} />
               ))}
-            </motion.div>
+            </div>
           </div>
 
         </div>

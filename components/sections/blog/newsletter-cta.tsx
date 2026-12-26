@@ -32,7 +32,7 @@ export function NewsletterCTA() {
       <GlassCard className="relative p-8 md:p-16 border-primary-blue/20 overflow-hidden flex flex-col items-center text-center">
         
         {/* Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-blue/20 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-blue/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="w-16 h-16 rounded-2xl glass bg-white/5 border border-white/10 flex items-center justify-center text-primary-blue mb-6 relative z-10">
           <BellRing className="w-8 h-8" />

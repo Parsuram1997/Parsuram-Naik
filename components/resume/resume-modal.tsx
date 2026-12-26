@@ -304,7 +304,7 @@ export function ResumeModal() {
                       <div className="bg-black/60 rounded-2xl p-5 border border-white/10 space-y-4 shadow-inner">
                         <div className="flex items-center gap-3 border-b border-white/10 pb-3">
                           <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-blue to-primary-green p-0.5 shrink-0">
-                            <img src="/parsuram.png" alt="Parsuram Naik" className="w-full h-full object-cover rounded-full" />
+                            <img src="/parsuram.png" alt="Parsuram Naik" className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" />
                           </div>
                           <div>
                             <h4 className="font-bold text-white text-sm">{resumeConfig.summary.name}</h4>

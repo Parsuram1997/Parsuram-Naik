@@ -30,7 +30,7 @@ export function CTA() {
             <Button size="lg" className="rounded-full bg-gradient-to-r from-primary-blue to-primary-green text-white font-bold px-8">
               <PhoneCall className="w-5 h-5 mr-2" /> Contact Me
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full font-bold px-8 border-white/20 hover:bg-white/10 hover:text-white">
+            <Button size="lg" variant="outline" className="rounded-full font-bold px-8 border-slate-300 dark:border-white/20 hover:bg-slate-200 dark:hover:bg-white/10 hover:text-foreground">
               View Projects <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </div>

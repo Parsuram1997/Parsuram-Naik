@@ -14,10 +14,10 @@ import { AboutCTA } from "./about-cta";
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative py-24 md:py-32 overflow-visible">
+    <section id="about" className="relative py-12 md:py-20 overflow-x-clip">
       {/* Background Glows */}
-      <div className="absolute top-[20%] left-[-10%] w-[40%] h-[40%] bg-primary-blue/5 rounded-full blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-[10%] right-[-10%] w-[30%] h-[30%] bg-primary-green/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div className="absolute top-[20%] left-[-10%] w-[40%] h-[40%] bg-primary-blue/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-[10%] right-[-10%] w-[30%] h-[30%] bg-primary-green/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <Container>
         {/* Removed items-start so columns stretch to equal height, enabling sticky */}
@@ -25,7 +25,7 @@ export function AboutSection() {
 
           
           {/* LEFT: Visual Column */}
-          <div className="w-full lg:w-5/12 relative">
+          <div className="w-full lg:w-5/12 min-w-0 relative">
             <div className="lg:sticky lg:top-32 w-full flex flex-col items-center lg:items-start gap-12">
               
               {/* Main Portrait */}
@@ -41,7 +41,7 @@ export function AboutSection() {
                 
                 {/* Photo Container */}
                 <div className="relative w-full h-full rounded-[2rem] border border-white/10 glass overflow-hidden flex items-end justify-center shadow-elevation pt-3">
-                  <img src="/parsuram.png" alt="Parsuram Naik" className="w-full h-full object-contain object-bottom group-hover:scale-105 transition-all duration-700" />
+                  <img src="/parsuram.png" alt="Parsuram Naik" className="w-full h-full object-contain object-bottom group-hover:scale-105 transition-all duration-700" loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent pointer-events-none" />
                 </div>
 
@@ -51,7 +51,7 @@ export function AboutSection() {
                   whileInView={{ opacity: 1, scale: 1, x: 0 }}
                   viewport={{ once: true, margin: "100px" }}
                   transition={{ duration: 0.3, delay: 0.1 }}
-                  className="absolute bottom-10 -left-6 md:-left-12 glass px-6 py-4 rounded-2xl border border-white/20 shadow-elevation backdrop-blur-xl flex items-center gap-4"
+                  className="absolute bottom-6 left-2 sm:bottom-10 sm:-left-4 md:-left-12 glass px-4 sm:px-6 py-3 sm:py-4 rounded-2xl border border-white/20 shadow-elevation backdrop-blur-xl flex items-center gap-3 sm:gap-4"
                 >
                   <div className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary-blue to-primary-green">
                     {aboutData.header.experienceBadge.split('+')[0]}<span className="text-2xl">+</span>
@@ -86,7 +86,7 @@ export function AboutSection() {
           </div>
 
           {/* RIGHT: Story & Content */}
-          <div className="w-full lg:w-7/12 flex flex-col">
+          <div className="w-full lg:w-7/12 min-w-0 flex flex-col">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

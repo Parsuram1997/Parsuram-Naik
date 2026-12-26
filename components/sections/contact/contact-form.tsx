@@ -28,11 +28,11 @@ export function ContactForm() {
   };
 
   return (
-    <GlassCard className="p-8 md:p-10 h-full border-emerald-500/20 dark:border-emerald-500/30 border-slate-300 shadow-[0_0_50px_rgba(0,255,170,0.08)] relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950/20 via-black/50 to-blue-950/20 backdrop-blur-2xl">
+    <GlassCard className="p-5 sm:p-8 md:p-10 h-full border-emerald-500/20 dark:border-emerald-500/30 border-slate-300 shadow-[0_0_50px_rgba(0,255,170,0.08)] relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950/20 via-black/50 to-blue-950/20 backdrop-blur-2xl">
       
       {/* Background Glow */}
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary-green/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary-green/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Header Badge */}
       <div className="flex items-center justify-between gap-4 mb-2 relative z-10">
@@ -69,7 +69,7 @@ export function ContactForm() {
               value={formData.name}
               onChange={handleChange}
               placeholder="e.g. Rahul Sharma" 
-              className="bg-black/40 border border-white/10 dark:border-white/15 border-slate-300 rounded-2xl px-4 py-3.5 text-sm font-medium text-foreground focus:outline-none focus:border-emerald-400 focus:bg-black/60 focus:ring-2 focus:ring-emerald-400/20 transition-all placeholder:text-muted-foreground/40 shadow-inner"
+              className="bg-white/90 dark:bg-black/40 border border-slate-300 dark:border-white/15 rounded-2xl px-4 py-3.5 text-sm font-medium text-foreground focus:outline-none focus:border-emerald-500 focus:bg-white dark:focus:bg-black/60 focus:ring-2 focus:ring-emerald-400/20 transition-all placeholder:text-slate-400 dark:placeholder:text-muted-foreground/50 shadow-inner"
             />
           </div>
 
@@ -86,7 +86,7 @@ export function ContactForm() {
               value={formData.email}
               onChange={handleChange}
               placeholder="rahul@example.com" 
-              className="bg-black/40 border border-white/10 dark:border-white/15 border-slate-300 rounded-2xl px-4 py-3.5 text-sm font-medium text-foreground focus:outline-none focus:border-cyan-400 focus:bg-black/60 focus:ring-2 focus:ring-cyan-400/20 transition-all placeholder:text-muted-foreground/40 shadow-inner"
+              className="bg-white/90 dark:bg-black/40 border border-slate-300 dark:border-white/15 rounded-2xl px-4 py-3.5 text-sm font-medium text-foreground focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-black/60 focus:ring-2 focus:ring-cyan-400/20 transition-all placeholder:text-slate-400 dark:placeholder:text-muted-foreground/50 shadow-inner"
             />
           </div>
         </div>
@@ -104,7 +104,7 @@ export function ContactForm() {
             value={formData.subject}
             onChange={handleChange}
             placeholder="e.g. Mobile App Development / Website Inquiry" 
-            className="bg-black/40 border border-white/10 dark:border-white/15 border-slate-300 rounded-2xl px-4 py-3.5 text-sm font-medium text-foreground focus:outline-none focus:border-amber-400 focus:bg-black/60 focus:ring-2 focus:ring-amber-400/20 transition-all placeholder:text-muted-foreground/40 shadow-inner"
+            className="bg-white/90 dark:bg-black/40 border border-slate-300 dark:border-white/15 rounded-2xl px-4 py-3.5 text-sm font-medium text-foreground focus:outline-none focus:border-amber-500 focus:bg-white dark:focus:bg-black/60 focus:ring-2 focus:ring-amber-400/20 transition-all placeholder:text-slate-400 dark:placeholder:text-muted-foreground/50 shadow-inner"
           />
         </div>
 
@@ -121,7 +121,7 @@ export function ContactForm() {
             onChange={handleChange}
             rows={4}
             placeholder="Describe your project scope, requirements or question..." 
-            className="bg-black/40 border border-white/10 dark:border-white/15 border-slate-300 rounded-2xl px-4 py-3.5 text-sm font-medium text-foreground focus:outline-none focus:border-purple-400 focus:bg-black/60 focus:ring-2 focus:ring-purple-400/20 transition-all placeholder:text-muted-foreground/40 resize-none shadow-inner"
+            className="bg-white/90 dark:bg-black/40 border border-slate-300 dark:border-white/15 rounded-2xl px-4 py-3.5 text-sm font-medium text-foreground focus:outline-none focus:border-purple-500 focus:bg-white dark:focus:bg-black/60 focus:ring-2 focus:ring-purple-400/20 transition-all placeholder:text-slate-400 dark:placeholder:text-muted-foreground/50 resize-none shadow-inner"
           />
         </div>
 

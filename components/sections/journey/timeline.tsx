@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { TimelineEvent } from "@/config/journey";
 import { BookOpen, Smartphone, Rocket, LineChart, Monitor, Brain, Code2 } from "lucide-react";
-import { FaYoutube } from "react-icons/fa";
+import { FaYoutube } from "@/components/ui/brand-icons";
 import { GlassCard } from "@/components/ui/glass-card";
 
 function TimelineIcon({ name }: { name: string }) {

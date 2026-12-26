@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, MessageCircle, Phone } from "lucide-react";
-import { FaWhatsapp, FaLinkedinIn, FaYoutube, FaGithub } from "react-icons/fa6";
+import { FaWhatsapp, FaLinkedinIn, FaYoutube, FaGithub } from "@/components/ui/brand-icons";
 
 export function QuickActions() {
   const actions = [

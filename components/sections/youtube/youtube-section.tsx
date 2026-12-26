@@ -15,14 +15,14 @@ export function YouTubeSection() {
   const regularVideos = videosData.filter(v => !v.featured);
 
   return (
-    <section id="youtube" className="relative py-24 md:py-32 overflow-hidden dark:bg-black/20 bg-slate-50 border-y dark:border-white/5 border-slate-200">
+    <section id="youtube" className="relative py-10 md:py-16 overflow-hidden dark:bg-black/20 bg-slate-50 border-y dark:border-white/5 border-slate-200">
       {/* Background Decor */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,0,0,0.03)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute top-[20%] right-[-10%] w-[50%] h-[50%] bg-red-500/5 rounded-full blur-[150px] pointer-events-none -z-10" />
+      <div className="absolute top-[20%] right-[-10%] w-[50%] h-[50%] bg-red-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <Container>
         {/* Header */}
-        <div className="flex flex-col items-center text-center max-w-[700px] mx-auto mb-20">
+        <div className="flex flex-col items-center text-center max-w-[700px] mx-auto mb-10 md:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -59,7 +59,7 @@ export function YouTubeSection() {
         <ChannelCard channel={channelData} />
 
         {/* Videos Grid */}
-        <div className="mb-32">
+        <div className="mb-14 md:mb-14">
           <div className="flex items-center justify-between mb-8">
             <h3 className="text-2xl font-heading font-bold">Latest Videos</h3>
           </div>
@@ -72,7 +72,7 @@ export function YouTubeSection() {
         </div>
 
         {/* Playlists */}
-        <div className="mb-32">
+        <div className="mb-14 md:mb-14">
           <div className="flex items-center justify-between mb-8">
             <h3 className="text-2xl font-heading font-bold">Featured Playlists</h3>
           </div>
@@ -84,7 +84,7 @@ export function YouTubeSection() {
         </div>
 
         {/* Statistics */}
-        <div className="mb-32">
+        <div className="mb-14 md:mb-14">
           <div className="text-center mb-12">
             <h3 className="text-2xl font-heading font-bold mb-2">Channel Highlights</h3>
             <p className="text-muted-foreground">A quick look at the impact we've made so far.</p>

@@ -32,7 +32,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   }, [isInView, value, springValue]);
 
   return (
-    <span ref={ref} className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary-blue to-primary-green">
+    <span ref={ref} className="text-2xl sm:text-3xl xl:text-4xl font-black leading-tight whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-primary-blue to-primary-green">
       <motion.span>{displayValue}</motion.span>{suffix}
     </span>
   );
@@ -40,16 +40,16 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function AboutAchievements({ data }: { data: AchievementItem[] }) {
   return (
-    <div className="mb-16">
+    <div className="mb-12 md:mb-16">
       <h4 className="text-xl font-heading font-bold mb-6 text-foreground">Milestones & Impact</h4>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         {data.map((item, idx) => (
           <GlassCard
             key={idx}
-            className="flex flex-col items-center justify-center py-6 px-4 text-center group"
+            className={`flex flex-col items-center justify-center py-5 px-3 sm:py-6 sm:px-4 text-center overflow-hidden min-w-0 group ${idx === data.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
           >
             <Counter value={item.value} suffix={item.suffix} />
-            <div className="text-sm font-semibold text-muted-foreground mt-2 group-hover:text-foreground transition-colors">
+            <div className="text-xs sm:text-sm font-semibold text-muted-foreground mt-2 group-hover:text-foreground transition-colors break-words">
               {item.label}
             </div>
           </GlassCard>

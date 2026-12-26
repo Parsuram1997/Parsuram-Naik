@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center p-4 relative overflow-hidden">
       {/* Background Decor */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary-blue/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary-blue/10 rounded-full blur-3xl pointer-events-none" />
       
       <h1 className="text-[150px] md:text-[200px] font-heading font-black leading-none text-transparent bg-clip-text bg-gradient-to-b from-white/20 to-transparent relative z-10 select-none">
         404

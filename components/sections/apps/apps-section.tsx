@@ -16,6 +16,7 @@ export function AppsSection() {
   const [notifyModalOpen, setNotifyModalOpen] = useState(false);
   const [notifyAppName, setNotifyAppName] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [carouselHeight, setCarouselHeight] = useState<number | undefined>(undefined);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const handleScroll = () => {
@@ -127,12 +128,35 @@ export function AppsSection() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeIndex, filteredAndSortedApps.length]);
 
+  // Keep carousel container height matched to the active card (eliminates blank gap under shorter slides)
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const updateHeight = () => {
+      const card = container.children[activeIndex] as HTMLElement | undefined;
+      if (card) {
+        setCarouselHeight(card.offsetHeight + 16);
+      }
+    };
+
+    updateHeight();
+    const ro = new ResizeObserver(updateHeight);
+    const activeCard = container.children[activeIndex] as HTMLElement | undefined;
+    if (activeCard) ro.observe(activeCard);
+    window.addEventListener("resize", updateHeight);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", updateHeight);
+    };
+  }, [activeIndex, filteredAndSortedApps.length]);
+
   return (
-    <section id="apps" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="apps" className="relative py-8 md:py-16 overflow-x-clip">
       {/* Background Decor */}
-      <div className="absolute top-[10%] right-[-5%] w-[50%] h-[50%] bg-primary-blue/5 rounded-full blur-[150px] pointer-events-none -z-10" />
-      <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-green/5 rounded-full blur-[150px] pointer-events-none -z-10" />
-      <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay -z-10" style={{ backgroundImage: "url('/noise.png')" }} />
+      <div className="absolute top-[10%] right-[-5%] w-[50%] h-[50%] bg-primary-blue/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-green/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <Container>
         {/* Header */}
@@ -192,7 +216,7 @@ export function AppsSection() {
           </div>
 
           {/* Controls: Sort + Left/Right Navigation Arrows */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider hidden sm:inline">Sort:</span>
               <select
@@ -215,7 +239,7 @@ export function AppsSection() {
                 variant="outline"
                 size="icon"
                 onClick={scrollLeft}
-                className="rounded-full w-10 h-10 border-white/10 glass hover:bg-white/20 hover:scale-110 active:scale-95 transition-all text-white"
+                className="rounded-full w-10 h-10 border-slate-300 dark:border-white/10 glass hover:bg-slate-200 dark:hover:bg-white/20 hover:scale-110 active:scale-95 transition-all text-foreground hover:text-foreground"
                 aria-label="Previous App"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -224,7 +248,7 @@ export function AppsSection() {
                 variant="outline"
                 size="icon"
                 onClick={scrollRight}
-                className="rounded-full w-10 h-10 border-white/10 glass hover:bg-white/20 hover:scale-110 active:scale-95 transition-all text-white"
+                className="rounded-full w-10 h-10 border-slate-300 dark:border-white/10 glass hover:bg-slate-200 dark:hover:bg-white/20 hover:scale-110 active:scale-95 transition-all text-foreground hover:text-foreground"
                 aria-label="Next App"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -248,9 +272,9 @@ export function AppsSection() {
           <div
             ref={scrollContainerRef}
             onScroll={handleScroll}
-            className="flex items-stretch gap-6 lg:gap-8 overflow-x-auto scrollbar-none snap-x snap-mandatory py-4 px-4 md:px-[calc(50%-340px)] lg:px-[calc(50%-410px)] focus:outline-none"
+            className="flex items-start gap-6 lg:gap-8 overflow-x-auto overflow-y-hidden scrollbar-none snap-x snap-mandatory py-2 px-4 md:px-[calc(50%-340px)] lg:px-[calc(50%-410px)] focus:outline-none transition-[height] duration-300 ease-out"
             tabIndex={0}
-            style={{ scrollBehavior: "smooth" }}
+            style={{ scrollBehavior: "smooth", height: carouselHeight ? `${carouselHeight}px` : undefined }}
           >
             <AnimatePresence mode="popLayout">
               {filteredAndSortedApps.map((app, index) => (
@@ -261,7 +285,7 @@ export function AppsSection() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
-                  className="w-[88vw] sm:w-[580px] md:w-[680px] lg:w-[820px] shrink-0 snap-center"
+                  className="w-[calc(100vw-3rem)] max-w-[820px] sm:w-[580px] md:w-[680px] lg:w-[820px] shrink-0 snap-center"
                 >
                   <AppCard app={app} index={index} onNotifyClick={handleNotifyClick} />
                 </motion.div>
@@ -287,7 +311,7 @@ export function AppsSection() {
 
         {/* Ultra-Smooth Animated Pagination Dots Indicator below Cards */}
         {filteredAndSortedApps.length > 1 && (
-          <div className="flex items-center justify-center gap-3 mt-10">
+          <div className="flex items-center justify-center gap-3 mt-4 sm:mt-6">
             {filteredAndSortedApps.map((app, idx) => {
               const isActive = activeIndex === idx;
               return (

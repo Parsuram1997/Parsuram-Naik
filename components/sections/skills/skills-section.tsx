@@ -86,16 +86,16 @@ export function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="relative py-24 md:py-32 dark:bg-black/40 bg-slate-100/70 border-y dark:border-white/5 border-slate-200">
+    <section id="skills" className="relative py-12 md:py-20 overflow-x-clip dark:bg-black/40 bg-slate-100/70 border-y dark:border-white/5 border-slate-200">
       {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(var(--primary-blue),0.05)_0%,transparent_70%)]" />
-        <div className="absolute top-[30%] right-[-5%] w-[40%] h-[40%] bg-primary-green/5 rounded-full blur-[120px] -z-10" />
+        <div className="absolute top-[30%] right-[-5%] w-[40%] h-[40%] bg-primary-green/5 rounded-full blur-3xl -z-10" />
       </div>
 
       <Container>
         {/* Header */}
-        <div className="flex flex-col items-center text-center max-w-[800px] mx-auto mb-16 lg:mb-24">
+        <div className="flex flex-col items-center text-center max-w-[800px] mx-auto mb-16 lg:mb-12 md:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -132,7 +132,7 @@ export function SkillsSection() {
         <PrimaryStackCard stack={primaryStack} />
 
         {/* 2-Column Layout */}
-        <div className="grid lg:grid-cols-[240px_1fr] gap-6 lg:gap-8 items-start mt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 lg:gap-8 items-start mt-12">
           {/* LEFT: Sticky Categories Sidebar with Scroll Spy */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -168,18 +168,18 @@ export function SkillsSection() {
             })}
           </motion.div>
 
-          {/* Mobile Categories Bar */}
-          <div className="lg:hidden sticky top-20 z-20 w-full overflow-x-auto py-3 px-2 scrollbar-hide flex gap-2 glass rounded-2xl border border-white/10 dark:border-white/10 border-slate-200 shadow-md">
+          {/* Mobile Categories Bar (Clean inline wrapped pills, no awkward sticky float) */}
+          <div className="lg:hidden w-full min-w-0 flex flex-wrap justify-center gap-2 py-1">
             {techCategories.map((cat) => {
               const isActive = activeCategory === cat;
               return (
                 <button
                   key={cat}
                   onClick={() => handleCategoryClick(cat)}
-                  className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 ${
+                  className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border ${
                     isActive
-                      ? "bg-gradient-to-r from-primary-blue to-primary-green text-white shadow-md"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                      ? "bg-gradient-to-r from-primary-blue to-primary-green text-white border-transparent shadow-md"
+                      : "bg-white/5 border-white/10 dark:border-white/10 border-slate-200 text-muted-foreground hover:text-foreground hover:bg-white/10"
                   }`}
                 >
                   {cat}
@@ -189,7 +189,7 @@ export function SkillsSection() {
           </div>
 
           {/* RIGHT: Grouped Category Skill Sections */}
-          <div className="space-y-12">
+          <div className="space-y-12 min-w-0 w-full">
             {groupedCategories.map((group) => (
               <div
                 key={group.name}
@@ -208,7 +208,7 @@ export function SkillsSection() {
                 </div>
 
                 {/* Grid for this Category */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
                   {group.items.map((tech, index) => (
                     <motion.div
                       key={tech.id}
@@ -216,6 +216,7 @@ export function SkillsSection() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.3, delay: index * 0.05 }}
+                      className="min-w-0 h-full"
                     >
                       <TechCard tech={tech} index={index} />
                     </motion.div>
