@@ -48,7 +48,7 @@ export function AboutTechStack({ data }: { data: TechItem[] }) {
   return (
     <div className="mb-16">
       <h4 className="text-xl font-heading font-bold mb-6 text-foreground">Tech Stack</h4>
-      <div className="flex flex-wrap gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-3">
         {data.map((tech, idx) => {
           const Icon = IconMap[tech.icon] || FaGithub;
           const colorClass = BrandColors[tech.icon] || "text-primary-blue";
@@ -56,15 +56,15 @@ export function AboutTechStack({ data }: { data: TechItem[] }) {
           return (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              whileHover={{ y: -4, scale: 1.05 }}
-              className="group glass px-4 py-3 rounded-xl border border-white/10 dark:border-white/10 border-slate-300 flex items-center gap-3 cursor-default hover:border-white/30 transition-all shadow-sm hover:shadow-lg bg-black/30 dark:bg-black/30 bg-white"
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              whileHover={{ y: -3 }}
+              className="group glass w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-slate-200 dark:border-white/10 flex items-center gap-2.5 sm:gap-3 cursor-default hover:border-primary-blue/40 dark:hover:border-white/30 transition-all shadow-sm hover:shadow-lg min-w-0"
             >
-              <Icon className={`text-2xl shrink-0 transition-transform duration-300 group-hover:scale-115 ${colorClass}`} />
-              <span className="text-sm font-bold text-foreground tracking-wide">{tech.name}</span>
+              <Icon className={`text-xl sm:text-2xl shrink-0 transition-transform duration-300 group-hover:scale-110 ${colorClass}`} />
+              <span className="text-xs sm:text-sm font-bold text-foreground tracking-wide truncate">{tech.name}</span>
             </motion.div>
           );
         })}

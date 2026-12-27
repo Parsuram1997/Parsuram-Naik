@@ -115,7 +115,7 @@ export function Footer() {
           </div>
 
           {/* Social Links Row */}
-          <div className="flex flex-wrap items-center justify-center gap-4 py-8 border-t border-white/5">
+          <div className="flex flex-nowrap sm:flex-wrap items-center justify-between sm:justify-center gap-1.5 sm:gap-4 py-8 border-t border-slate-200 dark:border-white/5 overflow-x-auto">
             <SocialIcon title="YouTube" href="https://www.youtube.com/@me.parsuramnaik" icon={<FaYoutube className="h-5 w-5 hover:text-red-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-red-500/50 hover:bg-red-500/10" />
             <SocialIcon title="Instagram" href="https://www.instagram.com/instantaiupdate/" icon={<FaInstagram className="h-5 w-5 hover:text-pink-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-pink-500/50 hover:bg-pink-500/10" />
             <SocialIcon title="Facebook" href="https://www.facebook.com/profile.php?id=61575542696446" icon={<FaFacebookF className="h-5 w-5 hover:text-blue-500 transition-colors" />} className="bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/10" />

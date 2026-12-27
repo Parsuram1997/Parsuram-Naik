@@ -78,6 +78,7 @@
   }
   html {
     overflow-x: clip;
+    touch-action: pan-x pan-y;
   }
   body {
     background-color: var(--background);
@@ -87,8 +88,14 @@
     -moz-osx-font-smoothing: grayscale;
     position: relative;
     overflow-x: clip;
+    touch-action: pan-x pan-y;
     width: 100%;
     max-width: 100%;
+  }
+  @media (max-width: 767px) {
+    input, textarea, select {
+      font-size: 16px;
+    }
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading), sans-serif;

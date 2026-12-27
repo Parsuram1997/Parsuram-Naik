@@ -90,27 +90,27 @@ export function AppCard({ app, index, onNotifyClick }: AppCardProps) {
             <AppStats stats={app.stats} />
 
             {/* Actions */}
-            <div className="flex flex-wrap gap-4 mt-8 pt-6 border-t border-white/5">
+            <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-4 mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-slate-200 dark:border-white/5">
               {app.comingSoon ? (
                 <Button 
                   onClick={() => onNotifyClick(app.name)} 
-                  className="rounded-full bg-gradient-to-r from-primary-blue to-primary-green hover:opacity-90 text-white border-0"
+                  className="rounded-full h-10 sm:h-11 px-5 sm:px-6 text-xs sm:text-sm bg-gradient-to-r from-primary-blue to-primary-green hover:opacity-90 text-white border-0"
                 >
                   <Bell className="w-4 h-4 mr-2" />
                   Notify Me
                 </Button>
               ) : (
                 <>
-                  <Link href={`/apps/${app.id}`}>
-                    <Button className="rounded-full bg-gradient-to-r from-primary-blue to-primary-green hover:opacity-90 text-white border-0 group/btn">
+                  <Link href={`/apps/${app.id}`} className="flex-1 sm:flex-initial min-w-0">
+                    <Button className="w-full sm:w-auto rounded-full h-10 sm:h-11 px-3 sm:px-6 text-xs sm:text-sm bg-gradient-to-r from-primary-blue to-primary-green hover:opacity-90 text-white border-0 group/btn">
                       View Details
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-1.5 sm:ml-2 shrink-0 group-hover/btn:translate-x-1 transition-transform" />
                     </Button>
                   </Link>
                   
                   {app.playStoreUrl && (
-                    <Button variant="outline" className="rounded-full group/btn2" onClick={() => window.open(app.playStoreUrl, "_blank")}>
-                      <Play className="w-4 h-4 mr-2 text-foreground group-hover/btn2:text-primary-green transition-colors" />
+                    <Button variant="outline" className="flex-1 sm:flex-initial min-w-0 rounded-full h-10 sm:h-11 px-3 sm:px-6 text-xs sm:text-sm group/btn2" onClick={() => window.open(app.playStoreUrl, "_blank")}>
+                      <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 shrink-0 text-foreground group-hover/btn2:text-primary-green transition-colors" />
                       Google Play
                     </Button>
                   )}

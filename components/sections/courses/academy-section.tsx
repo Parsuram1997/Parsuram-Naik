@@ -91,12 +91,12 @@ export function AcademySection() {
         />
 
         {/* Course Grid */}
-        <div className="mb-14 md:mb-14 min-h-[400px]">
+        <div className="mb-14 md:mb-16 min-h-0 sm:min-h-[400px]">
           <AnimatePresence mode="popLayout">
             {filteredCourses.length > 0 ? (
               <motion.div 
                 layout 
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
               >
                 {filteredCourses.map((course, idx) => (
                   <CourseCard key={course.id} course={course} index={idx} />
@@ -131,7 +131,7 @@ export function AcademySection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 md:gap-6">
             {whyLearnData.map((item, idx) => {
               const themes = [
                 { tag: "PRO-GRADE", bg: "from-emerald-500/20 to-teal-500/10", text: "text-emerald-500 dark:text-emerald-400", border: "border-emerald-500/30", hoverBorder: "hover:border-emerald-500/50", hoverGlow: "hover:shadow-[0_0_30px_rgba(16,185,129,0.15)]", tagStyle: "text-emerald-500 bg-emerald-500/10 border-emerald-500/30" },
@@ -149,25 +149,26 @@ export function AcademySection() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  transition={{ duration: 0.4, delay: idx * 0.06 }}
+                  className="min-w-0 h-full"
                 >
-                  <GlassCard className={`p-7 h-full flex flex-col justify-between border-white/10 dark:border-white/10 border-slate-200 ${theme.hoverBorder} ${theme.hoverGlow} group transition-all duration-300 hover:-translate-y-1.5`}>
+                  <GlassCard className={`p-3.5 sm:p-6 md:p-7 h-full flex flex-col justify-between overflow-hidden border-slate-200 dark:border-white/10 ${theme.hoverBorder} ${theme.hoverGlow} group transition-all duration-300 hover:-translate-y-1.5`}>
                     <div>
                       {/* Top Row: Icon Badge + Pill Tag */}
-                      <div className="flex items-center justify-between gap-4 mb-6">
-                        <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${theme.bg} border ${theme.border} flex items-center justify-center ${theme.text} shrink-0 group-hover:scale-110 transition-transform duration-300`}>
-                          <WhyLearnIcon name={item.icon} className="w-7 h-7" />
+                      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 mb-2.5 sm:mb-5">
+                        <div className={`w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br ${theme.bg} border ${theme.border} flex items-center justify-center ${theme.text} shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                          <WhyLearnIcon name={item.icon} className="w-4 h-4 sm:w-6 sm:h-6 md:w-7 md:h-7" />
                         </div>
 
-                        <span className={`text-[10px] font-black tracking-wider uppercase px-2.5 py-1 rounded-full border ${theme.tagStyle}`}>
+                        <span className={`text-[8px] sm:text-[10px] font-black tracking-wider uppercase px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full border whitespace-nowrap max-w-full truncate ${theme.tagStyle}`}>
                           {theme.tag}
                         </span>
                       </div>
 
-                      <h4 className="text-xl font-bold font-heading text-foreground mb-3 group-hover:text-primary-blue transition-colors">
+                      <h4 className="text-sm sm:text-lg md:text-xl leading-tight font-bold font-heading text-foreground mb-1 sm:mb-2.5 group-hover:text-primary-blue transition-colors">
                         {item.title}
                       </h4>
-                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      <p className="text-[11px] sm:text-xs md:text-sm text-muted-foreground leading-snug sm:leading-relaxed">
                         {item.description}
                       </p>
                     </div>

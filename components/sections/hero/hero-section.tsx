@@ -66,7 +66,7 @@ export function HeroSection() {
   return (
     <section 
       id="home"
-      className="relative min-h-[100dvh] pt-[72px] sm:pt-[84px] pb-14 lg:pb-20 overflow-x-clip flex flex-col justify-center"
+      className="relative min-h-[100dvh] pt-[72px] sm:pt-[84px] pb-8 lg:pb-12 overflow-x-clip flex flex-col justify-center"
       onMouseMove={handleMouseMove}
     >
       {/* --- Premium Background --- */}
@@ -165,7 +165,7 @@ export function HeroSection() {
             </motion.p>
 
             {/* Social Links */}
-            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2.5 sm:gap-3 md:gap-4">
+            <motion.div variants={itemVariants} className="w-full sm:w-auto flex flex-nowrap sm:flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-3 md:gap-4">
               <SocialIcon title="YouTube" href="https://www.youtube.com/@me.parsuramnaik" icon={<FaYoutube className="h-5 w-5 hover:text-red-500 transition-colors" />} />
               <SocialIcon title="Instagram" href="https://www.instagram.com/instantaiupdate/" icon={<FaInstagram className="h-5 w-5 hover:text-pink-500 transition-colors" />} />
               <SocialIcon title="Facebook" href="https://www.facebook.com/profile.php?id=61575542696446" icon={<FaFacebookF className="h-5 w-5 hover:text-blue-500 transition-colors" />} />
@@ -191,25 +191,25 @@ export function HeroSection() {
 
         {/* BELOW HERO: Stats */}
         <HeroStats />
+
+        {/* Scroll Indicator (normal flow — never overlaps stats cards) */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.5 }}
+          className="mt-8 sm:mt-10 mx-auto flex flex-col items-center gap-1.5 cursor-pointer z-20 text-muted-foreground hover:text-foreground transition-colors w-fit"
+          onClick={scrollToNext}
+        >
+          <span className="text-xs font-semibold tracking-widest uppercase">Scroll to Explore</span>
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown className="h-5 w-5" />
+          </motion.div>
+        </motion.div>
         
       </Container>
-
-      {/* Scroll Indicator */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.5 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer z-20 text-muted-foreground hover:text-foreground transition-colors"
-        onClick={scrollToNext}
-      >
-        <span className="text-xs font-semibold tracking-widest uppercase">Scroll to Explore</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown className="h-5 w-5" />
-        </motion.div>
-      </motion.div>
       
     </section>
   );

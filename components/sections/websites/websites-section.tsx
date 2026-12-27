@@ -14,6 +14,8 @@ export function WebsitesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [carouselHeight, setCarouselHeight] = useState<number | undefined>(undefined);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const scrollTimerRef = useRef<number | null>(null);
+  const heightTimerRef = useRef<number | null>(null);
 
   const filteredWebsites = useMemo(() => {
     if (activeCategory === "All") return websitesData;
@@ -21,37 +23,39 @@ export function WebsitesSection() {
   }, [activeCategory]);
 
   const handleScroll = () => {
-    if (!scrollContainerRef.current) return;
-    const container = scrollContainerRef.current;
-    const cards = container.children;
-    const containerCenter = container.scrollLeft + container.clientWidth / 2;
-
-    let closestIndex = 0;
-    let minDistance = Infinity;
-
-    for (let i = 0; i < cards.length; i++) {
-      const card = cards[i] as HTMLElement;
-      const cardCenter = card.offsetLeft + card.clientWidth / 2;
-      const distance = Math.abs(containerCenter - cardCenter);
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestIndex = i;
-      }
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
     }
+    scrollTimerRef.current = window.setTimeout(() => {
+      const container = scrollContainerRef.current;
+      if (!container) return;
+      const cards = container.children;
+      const containerCenter = container.scrollLeft + container.clientWidth / 2;
 
-    setActiveIndex(closestIndex);
+      let closestIndex = 0;
+      let minDistance = Infinity;
+
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i] as HTMLElement;
+        const cardCenter = card.offsetLeft + card.clientWidth / 2;
+        const distance = Math.abs(containerCenter - cardCenter);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIndex = i;
+        }
+      }
+
+      setActiveIndex((prev) => (prev !== closestIndex ? closestIndex : prev));
+    }, 80);
   };
 
   const scrollToIndex = (index: number) => {
-    if (!scrollContainerRef.current) return;
     const container = scrollContainerRef.current;
-    const cards = container.children;
-    if (cards[index]) {
-      (cards[index] as HTMLElement).scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
+    if (!container) return;
+    const card = container.children[index] as HTMLElement | undefined;
+    if (card) {
+      const targetLeft = card.offsetLeft - (container.clientWidth - card.clientWidth) / 2;
+      container.scrollTo({ left: targetLeft, behavior: "smooth" });
       setActiveIndex(index);
     }
   };
@@ -103,7 +107,7 @@ export function WebsitesSection() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeIndex, filteredWebsites.length]);
 
-  // Keep carousel container height matched to the active card (eliminates blank gap under shorter slides)
+  // Debounced carousel height sync (prevents jitter/vibration while swiping)
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
@@ -111,21 +115,34 @@ export function WebsitesSection() {
     const updateHeight = () => {
       const card = container.children[activeIndex] as HTMLElement | undefined;
       if (card) {
-        setCarouselHeight(card.offsetHeight + 16);
+        const nextHeight = card.offsetHeight + 16;
+        setCarouselHeight((prev) => (prev !== nextHeight ? nextHeight : prev));
       }
     };
 
-    updateHeight();
+    if (heightTimerRef.current !== null) {
+      window.clearTimeout(heightTimerRef.current);
+    }
+    heightTimerRef.current = window.setTimeout(updateHeight, 60);
+
     const ro = new ResizeObserver(updateHeight);
     const activeCard = container.children[activeIndex] as HTMLElement | undefined;
     if (activeCard) ro.observe(activeCard);
     window.addEventListener("resize", updateHeight);
 
     return () => {
+      if (heightTimerRef.current !== null) window.clearTimeout(heightTimerRef.current);
       ro.disconnect();
       window.removeEventListener("resize", updateHeight);
     };
   }, [activeIndex, filteredWebsites.length]);
+
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+      if (heightTimerRef.current !== null) window.clearTimeout(heightTimerRef.current);
+    };
+  }, []);
 
   return (
     <section id="websites" className="relative py-8 md:py-16 overflow-x-clip">
@@ -228,15 +245,14 @@ export function WebsitesSection() {
           <div
             ref={scrollContainerRef}
             onScroll={handleScroll}
-            className="flex items-start gap-6 lg:gap-8 overflow-x-auto overflow-y-hidden scrollbar-none snap-x snap-mandatory py-2 px-4 md:px-[calc(50%-340px)] lg:px-[calc(50%-410px)] focus:outline-none transition-[height] duration-300 ease-out"
+            className="flex items-start gap-6 lg:gap-8 overflow-x-auto overflow-y-hidden overscroll-x-contain scrollbar-none snap-x snap-mandatory py-2 px-4 md:px-[calc(50%-340px)] lg:px-[calc(50%-410px)] focus:outline-none transition-[height] duration-200 ease-out"
             tabIndex={0}
-            style={{ scrollBehavior: "smooth", height: carouselHeight ? `${carouselHeight}px` : undefined }}
+            style={{ height: carouselHeight ? `${carouselHeight}px` : undefined }}
           >
             <AnimatePresence mode="popLayout">
               {filteredWebsites.map((website, index) => (
                 <motion.div
                   key={website.id}
-                  layout
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}

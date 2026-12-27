@@ -81,7 +81,7 @@ export function WebsiteCard({ website, index }: WebsiteCardProps) {
 
           <div className="mt-auto pt-4 border-t border-white/5">
             {/* Actions */}
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3">
               {website.status === 'COMING SOON' ? (
                 <Button 
                   disabled
@@ -94,16 +94,16 @@ export function WebsiteCard({ website, index }: WebsiteCardProps) {
               ) : (
                 <>
                   {website.url && (
-                    <Button size="sm" className="rounded-full bg-gradient-to-r from-primary-blue to-primary-green hover:opacity-90 text-white border-0 group/btn" asChild>
-                      <a href={website.url} target="_blank" rel="noopener noreferrer" className="flex items-center">
+                    <Button size="sm" className="flex-1 sm:flex-initial min-w-0 px-3 sm:px-4 text-xs sm:text-sm rounded-full bg-gradient-to-r from-primary-blue to-primary-green hover:opacity-90 text-white border-0 group/btn" asChild>
+                      <a href={website.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
                         Visit Website
-                        <ExternalLink className="w-3.5 h-3.5 ml-1.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                        <ExternalLink className="w-3.5 h-3.5 ml-1.5 shrink-0 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                       </a>
                     </Button>
                   )}
-                  <Button size="sm" variant="outline" className="rounded-full group/btn2">
+                  <Button size="sm" variant="outline" className="flex-1 sm:flex-initial min-w-0 px-3 sm:px-4 text-xs sm:text-sm rounded-full group/btn2">
                     View Details
-                    <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover/btn2:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 ml-1.5 shrink-0 group-hover/btn2:translate-x-0.5 transition-transform" />
                   </Button>
                 </>
               )}
