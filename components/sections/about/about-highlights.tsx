@@ -1,12 +1,12 @@
 "use client";
 
+import type { ElementType } from "react";
 import { motion } from "framer-motion";
-import { Smartphone, Layout, GraduationCap, LucideIcon } from "lucide-react";
+import { Smartphone, Layout, GraduationCap } from "lucide-react";
 import { FaYoutube } from "@/components/ui/brand-icons";
-import { IconType } from "react-icons";
 
-// Map string icon names from config to actual Lucide components
-const IconMap: Record<string, LucideIcon | IconType> = {
+// Map string icon names from config to actual icon components
+const IconMap: Record<string, ElementType> = {
   "smartphone": Smartphone,
   "layout": Layout,
   "graduation-cap": GraduationCap,
@@ -30,7 +30,7 @@ interface HighlightItem {
 
 export function AboutHighlights({ data }: { data: HighlightItem[] }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mb-10 md:mb-16">
       {data.map((item, index) => {
         const Icon = IconMap[item.icon] || Layout;
         const colorClasses = ColorMap[item.color] || ColorMap["blue"];
@@ -42,13 +42,13 @@ export function AboutHighlights({ data }: { data: HighlightItem[] }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "150px" }}
             transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.2) }}
-            className={`group p-5 rounded-2xl glass border transition-all duration-300 hover:-translate-y-1 ${colorClasses.split(' ').filter(c => c.includes('hover')).join(' ')}`}
+            className={`group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl glass border border-slate-200 dark:border-white/10 min-w-0 overflow-hidden transition-all duration-300 hover:-translate-y-1 ${colorClasses.split(' ').filter(c => c.includes('hover')).join(' ')}`}
           >
-            <div className={`w-12 h-12 rounded-xl mb-4 flex items-center justify-center transition-transform group-hover:scale-110 ${colorClasses.split(' ').filter(c => !c.includes('hover')).join(' ')}`}>
-              <Icon className="w-6 h-6" />
+            <div className={`w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl mb-2.5 sm:mb-4 flex items-center justify-center transition-transform group-hover:scale-110 ${colorClasses.split(' ').filter(c => !c.includes('hover')).join(' ')}`}>
+              <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
             </div>
-            <h4 className="font-heading font-bold text-lg text-foreground mb-1">{item.title}</h4>
-            <p className="text-sm text-muted-foreground">{item.description}</p>
+            <h4 className="font-heading font-bold text-sm sm:text-lg leading-tight text-foreground mb-1">{item.title}</h4>
+            <p className="text-[11px] sm:text-sm leading-snug sm:leading-relaxed text-muted-foreground">{item.description}</p>
           </motion.div>
         );
       })}

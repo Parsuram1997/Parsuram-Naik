@@ -1,4 +1,4 @@
-import { getArticleById } from "@/config/blog";
+import { getArticleById, articles } from "@/config/blog";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { Container } from "@/components/ui/container";
@@ -14,6 +14,10 @@ type BlogParams = {
     id: string;
   }>;
 };
+
+export function generateStaticParams() {
+  return articles.map((article) => ({ id: article.id }));
+}
 
 export async function generateMetadata({ params }: BlogParams): Promise<Metadata> {
   const { id } = await params;

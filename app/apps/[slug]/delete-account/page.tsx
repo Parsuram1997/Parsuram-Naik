@@ -1,4 +1,4 @@
-import { getAppBySlug } from "@/lib/data/apps";
+import { getAppBySlug, apps } from "@/lib/data/apps";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { LegalPageClient } from "@/components/apps/LegalPageClient";
@@ -8,6 +8,10 @@ type AppParams = {
   params: Promise<{
     slug: string;
   }>;
+}
+
+export function generateStaticParams() {
+  return apps.map((app) => ({ slug: app.slug }));
 }
 
 export async function generateMetadata({ params }: AppParams): Promise<Metadata> {
